@@ -5,3 +5,7 @@ obj/
 *.db
 *.db-shm
 *.db-wal
+TestResults/
+CoverageReport/
+coverage.*
+publish/
