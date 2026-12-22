@@ -1,0 +1,381 @@
+<UserControl x:Class="VestPro.WPF.Views.CategoriasView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:converters="clr-namespace:VestPro.WPF.Converters">
+        <UserControl.Resources>
+                <Style x:Key="IconActionButton"
+                                TargetType="Button">
+                        <Setter Property="Background"
+                                        Value="Transparent"/>
+                        <Setter Property="BorderThickness"
+                                        Value="0"/>
+                        <Setter Property="Width"
+                                        Value="32"/>
+                        <Setter Property="Height"
+                                        Value="32"/>
+                        <Setter Property="Cursor"
+                                        Value="Hand"/>
+                        <Setter Property="Template">
+                                <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                                <Border x:Name="Bg"
+                                                                CornerRadius="16"
+                                                                Background="{TemplateBinding Background}">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver"
+                                                                        Value="True">
+                                                                <Setter TargetName="Bg"
+                                                                                Property="Background"
+                                                                                Value="#E3F0F7"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsPressed"
+                                                                        Value="True">
+                                                                <Setter TargetName="Bg"
+                                                                                Property="Background"
+                                                                                Value="#C5DFF0"/>
+                                                        </Trigger>
+                                                </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                </Setter.Value>
+                        </Setter>
+                </Style>
+
+                <Style TargetType="materialDesign:Card"
+                                x:Key="CategoryCardStyle">
+                        <Setter Property="Margin"
+                                        Value="6"/>
+                        <Setter Property="Padding"
+                                        Value="0"/>
+                        <Setter Property="Width"
+                                        Value="280"/>
+                        <Setter Property="Height"
+                                        Value="110"/>
+                        <Setter Property="BorderBrush"
+                                        Value="#E0E4EA"/>
+                        <Setter Property="BorderThickness"
+                                        Value="1"/>
+                        <Style.Triggers>
+                                <Trigger Property="IsMouseOver"
+                                                Value="True">
+                                        <Setter Property="BorderBrush"
+                                                        Value="#0099CC"/>
+                                        <Setter Property="BorderThickness"
+                                                        Value="2"/>
+                                </Trigger>
+                        </Style.Triggers>
+                </Style>
+        </UserControl.Resources>
+
+        <Grid Margin="24,20">
+                <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="12"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="12"/>
+                        <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                                <TextBlock Text="Categorias"
+                                                FontSize="28"
+                                                FontWeight="Bold"
+                                                Foreground="#1E1E2E"/>
+                                <TextBlock Text="Organize os produtos por tipo de categoria"
+                                                FontSize="13"
+                                                Foreground="#6B7280"
+                                                Margin="0,2,0,0"/>
+                                <StackPanel Orientation="Horizontal"
+                                                Margin="0,10,0,0">
+                                        <Border Background="#E3F0F7"
+                                                        CornerRadius="6"
+                                                        Padding="8,4">
+                                                <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="📦 "
+                                                                        FontSize="12"/>
+                                                        <TextBlock FontSize="12"
+                                                                        Foreground="#0099CC">
+                                <Run Text="{Binding TotalCategorias, Mode=OneWay}"/>
+                                <Run Text=" categorias"/>
+                                                        </TextBlock>
+                                                </StackPanel>
+                                        </Border>
+                                        <Border Background="#F3E5F5"
+                                                        CornerRadius="6"
+                                                        Padding="8,4"
+                                                        Margin="8,0,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="🔄 "
+                                                                        FontSize="12"/>
+                                                        <TextBlock FontSize="12"
+                                                                        Foreground="#7B1FA2">
+                                <Run Text="{Binding TotalVisiveis, Mode=OneWay}"/>
+                                <Run Text=" visíveis"/>
+                                                        </TextBlock>
+                                                </StackPanel>
+                                        </Border>
+                                </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        VerticalAlignment="Center">
+                                <TextBox Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                         Text="{Binding TextoBusca, UpdateSourceTrigger=PropertyChanged}"
+                                         materialDesign:HintAssist.Hint="Pesquisar categoria"
+                                         materialDesign:HintAssist.FloatingScale="0.75"
+                                         materialDesign:TextFieldAssist.LeadingIcon="Magnify"
+                                         Width="220"
+                                                Height="40"
+                                                FontSize="13"
+                                         VerticalContentAlignment="Center"
+                                                Padding="4,0"/>
+                                <Button Content="+ Nova Categoria"
+                                        Command="{Binding NovoCommand}"
+                                        Style="{StaticResource MaterialDesignRaisedButton}"
+                                        Background="#0099CC"
+                                                Foreground="White"
+                                        VerticalAlignment="Center"
+                                                Margin="10,0,0,0"
+                                        Height="38"
+                                                FontSize="13"
+                                                FontWeight="SemiBold"
+                                                Padding="14,0">
+                                        <Button.Resources>
+                                                <Style TargetType="Border">
+                                                        <Setter Property="CornerRadius"
+                                                                        Value="6"/>
+                                                </Style>
+                                        </Button.Resources>
+                                </Button>
+                        </StackPanel>
+                </Grid>
+
+                <materialDesign:Card Grid.Row="2"
+                                Padding="20"
+                                     Visibility="{Binding EmEdicao, Converter={StaticResource BoolToVis}}"
+                                     BorderBrush="#E0E4EA"
+                                BorderThickness="1">
+                        <StackPanel>
+                                <StackPanel Orientation="Horizontal"
+                                                Margin="0,0,0,12">
+                                        <TextBlock Text="{Binding TituloFormulario, Mode=OneWay}"
+                                                   FontSize="17"
+                                                        FontWeight="SemiBold"
+                                                        Foreground="#0099CC"/>
+                                </StackPanel>
+                                <Grid>
+                                        <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1*"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="2*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Grid.Column="0"
+                                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                                 materialDesign:HintAssist.Hint="Nome da categoria *"
+                                                 materialDesign:HintAssist.FloatingScale="0.75"
+                                                 materialDesign:TextFieldAssist.LeadingIcon="TagOutline"
+                                                 Text="{Binding Nome, UpdateSourceTrigger=PropertyChanged}"
+                                                 Height="42"
+                                                        FontSize="13"
+                                                 VerticalContentAlignment="Center"
+                                                        Padding="4,0"/>
+                                        <TextBox Grid.Column="2"
+                                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                                 materialDesign:HintAssist.Hint="Descrição (opcional)"
+                                                 materialDesign:HintAssist.FloatingScale="0.75"
+                                                 materialDesign:TextFieldAssist.LeadingIcon="TextBoxOutline"
+                                                 Text="{Binding Descricao, UpdateSourceTrigger=PropertyChanged}"
+                                                 Height="42"
+                                                        FontSize="13"
+                                                 VerticalContentAlignment="Center"
+                                                        Padding="4,0"/>
+                                </Grid>
+                                <TextBlock Text="{Binding Mensagem, Mode=OneWay}"
+                                           Foreground="#E53935"
+                                                FontSize="12"
+                                                Margin="0,8,0,0"
+                                           Visibility="{Binding Mensagem, Converter={StaticResource StringToVis}}"/>
+                                <StackPanel Orientation="Horizontal"
+                                                Margin="0,14,0,0">
+                                        <Button Content="Salvar"
+                                                Command="{Binding SalvarCommand}"
+                                                Style="{StaticResource MaterialDesignRaisedButton}"
+                                                Background="#0099CC"
+                                                        Foreground="White"
+                                                Height="36"
+                                                        Width="120"
+                                                        FontSize="13">
+                                                <Button.Resources>
+                                                        <Style TargetType="Border">
+                                                                <Setter Property="CornerRadius"
+                                                                                Value="6"/>
+                                                        </Style>
+                                                </Button.Resources>
+                                        </Button>
+                                        <Button Content="Cancelar"
+                                                Command="{Binding CancelarCommand}"
+                                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                                Margin="10,0,0,0"
+                                                        Height="36"
+                                                        Width="120"
+                                                        FontSize="13">
+                                                <Button.Resources>
+                                                        <Style TargetType="Border">
+                                                                <Setter Property="CornerRadius"
+                                                                                Value="6"/>
+                                                        </Style>
+                                                </Button.Resources>
+                                        </Button>
+                                </StackPanel>
+                        </StackPanel>
+                </materialDesign:Card>
+
+                <ScrollViewer Grid.Row="4"
+                                VerticalScrollBarVisibility="Auto"
+                                HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl ItemsSource="{Binding CategoriasView}">
+                                <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                                <materialDesign:Card Style="{StaticResource CategoryCardStyle}">
+                                                        <Grid>
+                                                                <Grid.RowDefinitions>
+                                                                        <RowDefinition Height="Auto"/>
+                                                                        <RowDefinition Height="*"/>
+                                                                </Grid.RowDefinitions>
+
+                                                                <Border Grid.RowSpan="2"
+                                                                                Width="4"
+                                                                        Background="{Binding Converter={x:Static converters:CategoryColorConverter.Instance}}"
+                                                                        HorizontalAlignment="Left"
+                                                                                CornerRadius="2,0,0,2"/>
+
+                                                                <Grid Grid.Row="0"
+                                                                                Margin="14,10,10,6">
+                                                                        <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="Auto"/>
+                                                                                <ColumnDefinition Width="*"/>
+                                                                                <ColumnDefinition Width="Auto"/>
+                                                                        </Grid.ColumnDefinitions>
+                                                                        <Border Background="{Binding Converter={x:Static converters:CategoryColorConverter.Instance}}"
+                                                                                CornerRadius="8"
+                                                                                        Width="36"
+                                                                                        Height="36"
+                                                                                Margin="0,0,10,0"
+                                                                                        Opacity="0.18">
+                                                                                <materialDesign:PackIcon Kind="Tag"
+                                                                                                         Width="18"
+                                                                                                Height="18"
+                                                                                                         Foreground="{Binding Converter={x:Static converters:CategoryColorConverter.Instance}}"
+                                                                                                         HorizontalAlignment="Center"
+                                                                                                VerticalAlignment="Center"/>
+                                                                        </Border>
+                                                                        <StackPanel Grid.Column="1"
+                                                                                        VerticalAlignment="Center">
+                                                                                <TextBlock Text="{Binding Nome, Mode=OneWay}"
+                                                                                           FontWeight="SemiBold"
+                                                                                                FontSize="14"
+                                                                                                Foreground="#1E1E2E"/>
+                                                                                <TextBlock Text="{Binding Descricao, Mode=OneWay}"
+                                                                                           FontSize="11"
+                                                                                                Foreground="#6B7280"
+                                                                                           TextTrimming="CharacterEllipsis"
+                                                                                                MaxWidth="160"
+                                                                                           Margin="0,1,0,0"/>
+                                                                        </StackPanel>
+                                                                        <StackPanel Grid.Column="2"
+                                                                                        Orientation="Horizontal"
+                                                                                        VerticalAlignment="Top">
+                                                                                <Button Style="{StaticResource IconActionButton}"
+                                                                                        Command="{Binding DataContext.EditarCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                                        CommandParameter="{Binding}"
+                                                                                                ToolTip="Editar categoria">
+                                                                                        <materialDesign:PackIcon Kind="PencilOutline"
+                                                                                                        Width="16"
+                                                                                                        Height="16"
+                                                                                                        Foreground="#6B7280"/>
+                                                                                </Button>
+                                                                                <Button Style="{StaticResource IconActionButton}"
+                                                                                        Command="{Binding DataContext.ExcluirCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                                        CommandParameter="{Binding}"
+                                                                                                ToolTip="Excluir categoria"
+                                                                                        Margin="2,0,0,0">
+                                                                                        <materialDesign:PackIcon Kind="TrashCanOutline"
+                                                                                                        Width="16"
+                                                                                                        Height="16"
+                                                                                                        Foreground="#E53935"/>
+                                                                                </Button>
+                                                                        </StackPanel>
+                                                                </Grid>
+
+                                                                <Border Grid.Row="1"
+                                                                        Background="#F5F7FA"
+                                                                                BorderBrush="#E0E4EA"
+                                                                                BorderThickness="0,1,0,0"
+                                                                        CornerRadius="0,0,4,4">
+                                                                        <StackPanel Orientation="Horizontal"
+                                                                                        Margin="14,6">
+                                                                                <Border Background="#E3F0F7"
+                                                                                                CornerRadius="4"
+                                                                                                Padding="6,2">
+                                                                                        <TextBlock FontSize="11"
+                                                                                                        Foreground="#0099CC">
+                                                <Run Text="📁 "/>
+                                                <Run Text="{Binding Produtos.Count, Mode=OneWay}"/>
+                                                <Run Text=" produtos"/>
+                                                                                        </TextBlock>
+                                                                                </Border>
+                                                                                <TextBlock FontSize="11"
+                                                                                                Foreground="#BDBDBD"
+                                                                                                Margin="8,0,0,0"
+                                                                                                VerticalAlignment="Center">
+                                            <Run Text="ID: "/>
+                                            <Run Text="{Binding Id, Mode=OneWay}"/>
+                                                                                </TextBlock>
+                                                                        </StackPanel>
+                                                                </Border>
+                                                        </Grid>
+                                                </materialDesign:Card>
+                                        </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                </ScrollViewer>
+
+                <Grid Grid.Row="4"
+                                Visibility="{Binding SemResultados, Converter={StaticResource BoolToVis}}"
+                      VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+                        <StackPanel HorizontalAlignment="Center">
+                                <materialDesign:PackIcon Kind="TagMultipleOutline"
+                                                Width="56"
+                                                Height="56"
+                                                         Foreground="#E0E4EA"
+                                                HorizontalAlignment="Center"/>
+                                <TextBlock Text="Nenhuma categoria encontrada"
+                                                FontSize="15"
+                                                Foreground="#6B7280"
+                                           Margin="0,12,0,0"
+                                                HorizontalAlignment="Center"/>
+                                <TextBlock Text="Clique em '+ Nova Categoria' para criar uma"
+                                           FontSize="12"
+                                                Foreground="#BDBDBD"
+                                                Margin="0,4,0,0"
+                                                HorizontalAlignment="Center"/>
+                        </StackPanel>
+                </Grid>
+        </Grid>
+</UserControl>

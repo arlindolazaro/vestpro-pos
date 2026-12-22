@@ -1,0 +1,628 @@
+<UserControl x:Class="VestPro.WPF.Views.UtilizadoresView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Background="#F5F7FA">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="AccentBlue"
+                         Color="#0099CC"/>
+        <SolidColorBrush x:Key="AccentBlueDark"
+                         Color="#007AAA"/>
+        <SolidColorBrush x:Key="AccentBlueSoft"
+                         Color="#E3F0F7"/>
+        <SolidColorBrush x:Key="TextPrimary"
+                         Color="#1E1E2E"/>
+        <SolidColorBrush x:Key="TextSecondary"
+                         Color="#6B7280"/>
+        <SolidColorBrush x:Key="TextMuted"
+                         Color="#9CA3AF"/>
+        <SolidColorBrush x:Key="BorderDefault"
+                         Color="#E0E4EA"/>
+        <SolidColorBrush x:Key="SuccessBg"
+                         Color="#F0FDF4"/>
+        <SolidColorBrush x:Key="SuccessText"
+                         Color="#166534"/>
+        <SolidColorBrush x:Key="DangerBg"
+                         Color="#FEF2F2"/>
+        <SolidColorBrush x:Key="DangerText"
+                         Color="#991B1B"/>
+        <SolidColorBrush x:Key="DangerAccent"
+                         Color="#E53935"/>
+        <SolidColorBrush x:Key="GestorBg"
+                         Color="#E3F0F7"/>
+        <SolidColorBrush x:Key="GestorText"
+                         Color="#0369A1"/>
+        <SolidColorBrush x:Key="AtendenteBg"
+                         Color="#FEF3C7"/>
+        <SolidColorBrush x:Key="AtendenteText"
+                         Color="#92400E"/>
+
+        <Style x:Key="PrimaryBtn"
+               TargetType="Button">
+            <Setter Property="Background"
+                    Value="{StaticResource AccentBlue}"/>
+            <Setter Property="Foreground"
+                    Value="White"/>
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+            <Setter Property="Padding"
+                    Value="18,10"/>
+            <Setter Property="FontSize"
+                    Value="13"/>
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter Property="Background"
+                                        Value="{StaticResource AccentBlueDark}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled"
+                                     Value="False">
+                                <Setter Property="Opacity"
+                                        Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryBtn"
+               TargetType="Button">
+            <Setter Property="Background"
+                    Value="White"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource BorderDefault}"/>
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+            <Setter Property="Padding"
+                    Value="16,9"/>
+            <Setter Property="FontSize"
+                    Value="13"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter Property="Background"
+                                        Value="#F0F3F8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="IconBtn"
+               TargetType="Button">
+            <Setter Property="Background"
+                    Value="Transparent"/>
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+            <Setter Property="Padding"
+                    Value="6"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter Property="Background"
+                                        Value="#F0F3F8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ColHeader"
+               TargetType="DataGridColumnHeader">
+            <Setter Property="Background"
+                    Value="#F5F7FA"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource TextMuted}"/>
+            <Setter Property="FontSize"
+                    Value="11"/>
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+            <Setter Property="Padding"
+                    Value="14,12"/>
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource BorderDefault}"/>
+            <Setter Property="BorderThickness"
+                    Value="0,0,0,1"/>
+        </Style>
+
+        <Style x:Key="ColCell"
+               TargetType="DataGridCell">
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+            <Setter Property="Padding"
+                    Value="14,0"/>
+            <Setter Property="FocusVisualStyle"
+                    Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Padding="{TemplateBinding Padding}"
+                                Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TableRow"
+               TargetType="DataGridRow">
+            <Setter Property="Background"
+                    Value="White"/>
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource BorderDefault}"/>
+            <Setter Property="BorderThickness"
+                    Value="0,0,0,1"/>
+            <Setter Property="MinHeight"
+                    Value="58"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver"
+                         Value="True">
+                    <Setter Property="Background"
+                            Value="#F0F3F8"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="FieldLabel"
+               TargetType="TextBlock">
+            <Setter Property="FontSize"
+                    Value="10"/>
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource TextMuted}"/>
+            <Setter Property="Margin"
+                    Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="FieldError"
+               TargetType="TextBlock">
+            <Setter Property="FontSize"
+                    Value="11"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource DangerAccent}"/>
+            <Setter Property="Margin"
+                    Value="0,4,0,0"/>
+        </Style>
+
+        <Style x:Key="FormTextBox"
+               TargetType="TextBox"
+               BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+            <Setter Property="FontSize"
+                    Value="13"/>
+            <Setter Property="Padding"
+                    Value="12,11"/>
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+            <Setter Property="materialDesign:HintAssist.IsFloating"
+                    Value="False"/>
+        </Style>
+
+        <Style x:Key="FormPasswordBox"
+               TargetType="PasswordBox"
+               BasedOn="{StaticResource MaterialDesignOutlinedPasswordBox}">
+            <Setter Property="FontSize"
+                    Value="13"/>
+            <Setter Property="Padding"
+                    Value="12,11"/>
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+            <Setter Property="materialDesign:HintAssist.IsFloating"
+                    Value="False"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="32,28,32,32">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="16"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ══════════ Cabeçalho ══════════ -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Utilizadores"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimary}"/>
+                    <TextBlock Text="Gerencie os acessos ao sistema"
+                               FontSize="13"
+                               Foreground="{StaticResource TextSecondary}"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Style="{StaticResource PrimaryBtn}"
+                        Command="{Binding NovoUtilizadorCommand}"
+                        VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="AccountPlusOutline"
+                                                 Width="16"
+                                                 Height="16"
+                                                 VerticalAlignment="Center"
+                                                 Margin="0,0,6,0"/>
+                        <TextBlock Text="Novo utilizador"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- ══════════ Barra de filtros ══════════ -->
+            <Border Grid.Row="2"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderDefault}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="16,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="240"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="#F9FAFB"
+                            BorderBrush="{StaticResource BorderDefault}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Height="36">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <materialDesign:PackIcon Kind="Magnify"
+                                                     Width="14"
+                                                     Height="14"
+                                                     Foreground="{StaticResource TextMuted}"
+                                                     Margin="10,0,0,0"
+                                                     VerticalAlignment="Center"/>
+                            <TextBox Grid.Column="1"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     FontSize="12"
+                                     Padding="6,0"
+                                     VerticalContentAlignment="Center"
+                                     materialDesign:HintAssist.Hint="Pesquisar..."
+                                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                     materialDesign:TextFieldAssist.DecorationVisibility="Hidden"
+                                     Text="{Binding Pesquisa, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+                    </Border>
+
+                    <ComboBox Grid.Column="2"
+                              Padding="10,6"
+                              FontSize="12"
+                              Height="36"
+                              materialDesign:HintAssist.Hint="Perfil"
+                              materialDesign:HintAssist.IsFloating="False"
+                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                              ItemsSource="{Binding PerfisFiltroDisponiveis}"
+                              SelectedItem="{Binding PerfilFiltro}"/>
+
+                    <CheckBox Grid.Column="4"
+                              Style="{StaticResource MaterialDesignCheckBox}"
+                              Content="Mostrar inactivos"
+                              Foreground="{StaticResource TextSecondary}"
+                              FontSize="13"
+                              VerticalAlignment="Center"
+                              IsChecked="{Binding MostrarInativos}"/>
+                </Grid>
+            </Border>
+
+            <!-- ══════════ Tabela ══════════ -->
+            <Border Grid.Row="4"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderDefault}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    ClipToBounds="True">
+                <Grid>
+                    <DataGrid ItemsSource="{Binding Utilizadores}"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="None"
+                              BorderThickness="0"
+                              RowStyle="{StaticResource TableRow}"
+                              CellStyle="{StaticResource ColCell}"
+                              ColumnHeaderStyle="{StaticResource ColHeader}"
+                              AutoGenerateColumns="False"
+                              CanUserResizeRows="False"
+                              CanUserReorderColumns="False"
+                              Background="White"
+                              VerticalScrollBarVisibility="Auto"
+                              MouseDoubleClick="DataGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+
+                            <!-- Utilizador (avatar + nome) -->
+                            <DataGridTemplateColumn Header="UTILIZADOR"
+                                                    Width="*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal"
+                                                    VerticalAlignment="Center">
+                                            <Border Width="34"
+                                                    Height="34"
+                                                    CornerRadius="17"
+                                                    Background="{StaticResource AccentBlueSoft}">
+                                                <TextBlock Text="{Binding Nome[0]}"
+                                                           FontSize="13"
+                                                           FontWeight="Bold"
+                                                           Foreground="{StaticResource AccentBlue}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding Nome}"
+                                                       FontSize="13"
+                                                       FontWeight="Medium"
+                                                       Foreground="{StaticResource TextPrimary}"
+                                                       VerticalAlignment="Center"
+                                                       Margin="10,0,0,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Username -->
+                            <DataGridTemplateColumn Header="USERNAME"
+                                                    Width="160">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Username}"
+                                                   FontSize="13"
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Perfil (badge) -->
+                            <DataGridTemplateColumn Header="PERFIL"
+                                                    Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="5"
+                                                Padding="8,4"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background"
+                                                            Value="{StaticResource AtendenteBg}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Perfil}"
+                                                                     Value="Gestor">
+                                                            <Setter Property="Background"
+                                                                    Value="{StaticResource GestorBg}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding Perfil}"
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground"
+                                                                Value="{StaticResource AtendenteText}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Perfil}"
+                                                                         Value="Gestor">
+                                                                <Setter Property="Foreground"
+                                                                        Value="{StaticResource GestorText}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Estado -->
+                            <DataGridTemplateColumn Header="ESTADO"
+                                                    Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="20"
+                                                Padding="10,4"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background"
+                                                            Value="{StaticResource DangerBg}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Ativo}"
+                                                                     Value="True">
+                                                            <Setter Property="Background"
+                                                                    Value="{StaticResource SuccessBg}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Width="6"
+                                                         Height="6"
+                                                         Margin="0,0,5,0"
+                                                         VerticalAlignment="Center">
+                                                    <Ellipse.Style>
+                                                        <Style TargetType="Ellipse">
+                                                            <Setter Property="Fill"
+                                                                    Value="{StaticResource DangerAccent}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Ativo}"
+                                                                             Value="True">
+                                                                    <Setter Property="Fill"
+                                                                            Value="#16A34A"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Ellipse.Style>
+                                                </Ellipse>
+                                                <TextBlock FontSize="11"
+                                                           FontWeight="SemiBold">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Text"
+                                                                    Value="Inactivo"/>
+                                                            <Setter Property="Foreground"
+                                                                    Value="{StaticResource DangerText}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Ativo}"
+                                                                             Value="True">
+                                                                    <Setter Property="Text"
+                                                                            Value="Activo"/>
+                                                                    <Setter Property="Foreground"
+                                                                            Value="{StaticResource SuccessText}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Activar/Desactivar -->
+                            <DataGridTemplateColumn Header=""
+                                                    Width="70">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ToggleButton IsChecked="{Binding Ativo, Mode=OneWay}"
+                                                      Command="{Binding DataContext.ToggleAtivoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                      CommandParameter="{Binding}"
+                                                      Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                                                      ToolTip="Activar / desactivar"
+                                                      VerticalAlignment="Center"
+                                                      HorizontalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Editar -->
+                            <DataGridTemplateColumn Header=""
+                                                    Width="50">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource IconBtn}"
+                                                Command="{Binding DataContext.EditarUtilizadorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                ToolTip="Editar"
+                                                HorizontalAlignment="Center">
+                                            <materialDesign:PackIcon Kind="PencilOutline"
+                                                                     Width="16"
+                                                                     Height="16"
+                                                                     Foreground="{StaticResource TextMuted}"/>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Estado vazio - mostrado apenas quando SemResultados == true -->
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Margin="0,60,0,60"
+                                Visibility="{Binding SemResultados, Converter={StaticResource BoolToVis}}">
+                        <Border Width="64"
+                                Height="64"
+                                Background="#F3F4F6"
+                                CornerRadius="16"
+                                HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="AccountSearchOutline"
+                                                     Width="30"
+                                                     Height="30"
+                                                     Foreground="#D1D5DB"
+                                                     HorizontalAlignment="Center"
+                                                     VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Nenhum utilizador encontrado"
+                                   FontSize="15"
+                                   FontWeight="Medium"
+                                   Foreground="#374151"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,16,0,6"/>
+                        <TextBlock Text="Ajuste os filtros ou adicione um novo utilizador."
+                                   FontSize="13"
+                                   Foreground="{StaticResource TextMuted}"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ══════════ Rodapé com contagem ══════════ -->
+            <TextBlock Grid.Row="5"
+                       Margin="0,14,0,0"
+                       FontSize="13"
+                       Foreground="{StaticResource TextSecondary}">
+            <Run Text="Mostrando "/>
+            <Run Text="{Binding Utilizadores.Count, Mode=OneWay}"
+                 FontWeight="SemiBold"/>
+            <Run Text=" utilizador(es)"/>
+            </TextBlock>
+
+        </Grid>
+    </ScrollViewer>
+</UserControl>

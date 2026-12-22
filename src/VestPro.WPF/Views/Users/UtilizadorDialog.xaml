@@ -1,0 +1,564 @@
+<Window x:Class="VestPro.WPF.Views.UtilizadorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="{Binding Titulo}"
+        Width="620"
+        Height="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <SolidColorBrush x:Key="AccentBlue"
+                Color="#0099CC"/>
+        <SolidColorBrush x:Key="AccentBlueDark"
+                Color="#007AAA"/>
+        <SolidColorBrush x:Key="AccentBlueSoft"
+                Color="#E3F0F7"/>
+        <SolidColorBrush x:Key="TextPrimary"
+                Color="#1E1E2E"/>
+        <SolidColorBrush x:Key="TextSecondary"
+                Color="#6B7280"/>
+        <SolidColorBrush x:Key="TextMuted"
+                Color="#9CA3AF"/>
+        <SolidColorBrush x:Key="BorderDefault"
+                Color="#E0E4EA"/>
+        <SolidColorBrush x:Key="DangerText"
+                Color="#E53935"/>
+        <SolidColorBrush x:Key="DangerBg"
+                Color="#FEF2F2"/>
+        <SolidColorBrush x:Key="DangerBorder"
+                Color="#FECACA"/>
+        <SolidColorBrush x:Key="SuccessBg"
+                Color="#F0FDF4"/>
+        <SolidColorBrush x:Key="SuccessText"
+                Color="#166534"/>
+        <SolidColorBrush x:Key="GestorBg"
+                Color="#E3F0F7"/>
+        <SolidColorBrush x:Key="GestorText"
+                Color="#0369A1"/>
+        <SolidColorBrush x:Key="AtendenteBg"
+                Color="#FEF3C7"/>
+        <SolidColorBrush x:Key="AtendenteText"
+                Color="#92400E"/>
+
+        <Style x:Key="PrimaryBtn"
+                TargetType="Button">
+            <Setter Property="Background"
+                    Value="{StaticResource AccentBlue}"/>
+            <Setter Property="Foreground"
+                    Value="White"/>
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+            <Setter Property="Padding"
+                    Value="18,9"/>
+            <Setter Property="FontSize"
+                    Value="13"/>
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter Property="Background"
+                                        Value="{StaticResource AccentBlueDark}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryBtn"
+                TargetType="Button">
+            <Setter Property="Background"
+                    Value="White"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource BorderDefault}"/>
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+            <Setter Property="Padding"
+                    Value="16,9"/>
+            <Setter Property="FontSize"
+                    Value="13"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter Property="Background"
+                                        Value="#F9FAFB"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="IconBtn"
+                TargetType="Button">
+            <Setter Property="Background"
+                    Value="Transparent"/>
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+            <Setter Property="Padding"
+                    Value="4"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter Property="Background"
+                                        Value="#F3F4F6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecLabel"
+                TargetType="TextBlock">
+            <Setter Property="FontSize"
+                    Value="10"/>
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource TextMuted}"/>
+            <Setter Property="Margin"
+                    Value="0,0,0,4"/>
+        </Style>
+
+        <Style x:Key="FieldError"
+                TargetType="TextBlock">
+            <Setter Property="FontSize"
+                    Value="11"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource DangerText}"/>
+            <Setter Property="Margin"
+                    Value="2,2,0,0"/>
+        </Style>
+
+        <Style x:Key="CompactTextBox"
+                TargetType="TextBox"
+                BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+            <Setter Property="Padding"
+                    Value="10,7"/>
+            <Setter Property="FontSize"
+                    Value="13"/>
+        </Style>
+
+        <Style x:Key="CompactPasswordBox"
+                TargetType="PasswordBox"
+                BasedOn="{StaticResource MaterialDesignOutlinedPasswordBox}">
+            <Setter Property="Padding"
+                    Value="10,7"/>
+            <Setter Property="FontSize"
+                    Value="13"/>
+        </Style>
+
+        <Style x:Key="CompactComboBox"
+                TargetType="ComboBox"
+                BasedOn="{StaticResource MaterialDesignOutlinedComboBox}">
+            <Setter Property="Padding"
+                    Value="10,7"/>
+            <Setter Property="FontSize"
+                    Value="13"/>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="14"
+            Background="White">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000"
+                    BlurRadius="40"
+                    ShadowDepth="8"
+                    Opacity="0.12"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- cabeçalho -->
+                <RowDefinition Height="*"/>
+                <!-- conteúdo -->
+                <RowDefinition Height="Auto"/>
+                <!-- rodapé -->
+            </Grid.RowDefinitions>
+
+            <!-- ══ CABEÇALHO ══════════════════════════════════════════════ -->
+            <Border Grid.Row="0"
+                    CornerRadius="14,14,0,0"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderDefault}"
+                    BorderThickness="0,0,0,1"
+                    Padding="22,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Width="36"
+                            Height="36"
+                            Background="{StaticResource AccentBlueSoft}"
+                            CornerRadius="9"
+                            Margin="0,0,12,0">
+                        <materialDesign:PackIcon Kind="AccountOutline"
+                                Width="18"
+                                Height="18"
+                                Foreground="{StaticResource AccentBlue}"
+                                                 HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Titulo}"
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource TextPrimary}"/>
+                        <TextBlock Text="{Binding DataRegistoExibicao}"
+                                FontSize="11"
+                                Foreground="{StaticResource TextMuted}"
+                                Margin="0,1,0,0"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="2"
+                            Style="{StaticResource IconBtn}"
+                            Command="{Binding CancelarCommand}"
+                            VerticalAlignment="Center">
+                        <materialDesign:PackIcon Kind="Close"
+                                Width="17"
+                                Height="17"
+                                Foreground="{StaticResource TextMuted}"/>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- ══ CONTEÚDO ════════════════════════════════════════════════ -->
+            <Grid Grid.Row="1"
+                    Margin="22,18,22,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="18"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ── Coluna esquerda: avatar + dados do perfil registado ── -->
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="PERFIL REGISTADO"
+                            Style="{StaticResource SecLabel}"/>
+
+                    <Border Width="150"
+                            Height="150"
+                            CornerRadius="10"
+                            BorderBrush="{StaticResource BorderDefault}"
+                            BorderThickness="1"
+                            Background="#F9FAFB">
+                        <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+                            <Border Width="64"
+                                    Height="64"
+                                    CornerRadius="32"
+                                    Background="{StaticResource AccentBlueSoft}"
+                                    HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding Iniciais}"
+                                        FontSize="22"
+                                        FontWeight="Bold"
+                                           Foreground="{StaticResource AccentBlue}"
+                                           HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                            </Border>
+
+                            <!-- badge Perfil -->
+                            <Border CornerRadius="5"
+                                    Padding="8,3"
+                                    Margin="0,10,0,0"
+                                    HorizontalAlignment="Center">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background"
+                                                Value="{StaticResource AtendenteBg}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PerfilSelecionado}"
+                                                    Value="Gestor">
+                                                <Setter Property="Background"
+                                                        Value="{StaticResource GestorBg}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock Text="{Binding PerfilExibicao}"
+                                        FontSize="11"
+                                        FontWeight="SemiBold">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground"
+                                                    Value="{StaticResource AtendenteText}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding PerfilSelecionado}"
+                                                        Value="Gestor">
+                                                    <Setter Property="Foreground"
+                                                            Value="{StaticResource GestorText}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Border>
+
+                            <!-- badge Estado -->
+                            <Border CornerRadius="20"
+                                    Padding="9,3"
+                                    Margin="0,6,0,0"
+                                    HorizontalAlignment="Center">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background"
+                                                Value="{StaticResource SuccessBg}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Ativo}"
+                                                    Value="False">
+                                                <Setter Property="Background"
+                                                        Value="{StaticResource DangerBg}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock Text="{Binding EstadoExibicao}"
+                                        FontSize="10"
+                                        FontWeight="SemiBold">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground"
+                                                    Value="{StaticResource SuccessText}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Ativo}"
+                                                        Value="False">
+                                                    <Setter Property="Foreground"
+                                                            Value="{StaticResource DangerText}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="A pré-visualização acima acompanha o perfil e estado seleccionados ao lado."
+                               FontSize="10"
+                            Foreground="{StaticResource TextMuted}"
+                            TextWrapping="Wrap"
+                               Margin="0,8,0,0"
+                            LineHeight="14"/>
+                </StackPanel>
+
+                <!-- ── Coluna direita: campos do formulário ── -->
+                <StackPanel Grid.Column="2">
+
+                    <TextBlock Text="NOME *"
+                            Style="{StaticResource SecLabel}"/>
+                    <TextBox Style="{StaticResource CompactTextBox}"
+                             materialDesign:HintAssist.Hint="Nome completo"
+                             Text="{Binding Nome, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="{Binding ErroNome}"
+                            Style="{StaticResource FieldError}"
+                               Visibility="{Binding ErroNome, Converter={StaticResource StringToVis}}"/>
+
+                    <TextBlock Text="USERNAME *"
+                            Style="{StaticResource SecLabel}"
+                            Margin="0,10,0,4"/>
+                    <TextBox Style="{StaticResource CompactTextBox}"
+                             materialDesign:HintAssist.Hint="Ex: joao.silva"
+                             Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="{Binding ErroUsername}"
+                            Style="{StaticResource FieldError}"
+                               Visibility="{Binding ErroUsername, Converter={StaticResource StringToVis}}"/>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock>
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock"
+                                            BasedOn="{StaticResource SecLabel}">
+                                        <Setter Property="Text"
+                                                Value="PALAVRA-PASSE *"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding EhEdicao}"
+                                                    Value="True">
+                                                <Setter Property="Text"
+                                                        Value="NOVA PALAVRA-PASSE"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <PasswordBox Style="{StaticResource CompactPasswordBox}"
+                                         materialDesign:HintAssist.Hint="••••••••"
+                                         materialDesign:PasswordBoxAssist.Password="{Binding Senha, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="{Binding ErroSenha}"
+                                    Style="{StaticResource FieldError}"
+                                       Visibility="{Binding ErroSenha, Converter={StaticResource StringToVis}}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="CONFIRMAR"
+                                    Style="{StaticResource SecLabel}"/>
+                            <PasswordBox Style="{StaticResource CompactPasswordBox}"
+                                         materialDesign:HintAssist.Hint="••••••••"
+                                         materialDesign:PasswordBoxAssist.Password="{Binding ConfirmarSenha, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="{Binding ErroConfirmarSenha}"
+                                    Style="{StaticResource FieldError}"
+                                       Visibility="{Binding ErroConfirmarSenha, Converter={StaticResource StringToVis}}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Deixe em branco para manter a palavra-passe atual."
+                            FontSize="10"
+                               Foreground="{StaticResource TextMuted}"
+                            Margin="0,6,0,0"
+                               Visibility="{Binding EhEdicao, Converter={StaticResource BoolToVis}}"/>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="PERFIL"
+                                    Style="{StaticResource SecLabel}"/>
+                            <ComboBox Style="{StaticResource CompactComboBox}"
+                                      ItemsSource="{Binding PerfisDisponiveis}"
+                                      SelectedItem="{Binding PerfilSelecionado}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2"
+                                VerticalAlignment="Bottom"
+                                Margin="0,0,0,7">
+                            <TextBlock Text="ACTIVO"
+                                    Style="{StaticResource SecLabel}"
+                                    HorizontalAlignment="Center"/>
+                            <ToggleButton IsChecked="{Binding Ativo}"
+                                    Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                                          HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Erro geral -->
+                    <Border Background="{StaticResource DangerBg}"
+                            BorderBrush="{StaticResource DangerBorder}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="12,8"
+                            Margin="0,16,0,0"
+                            Visibility="{Binding ErroGeral, Converter={StaticResource StringToVis}}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="AlertCircleOutline"
+                                    Width="15"
+                                    Height="15"
+                                                     Foreground="{StaticResource DangerText}"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,7,0"/>
+                            <TextBlock Text="{Binding ErroGeral}"
+                                    Foreground="{StaticResource DangerText}"
+                                    FontSize="12"
+                                       VerticalAlignment="Center"
+                                    TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </Grid>
+
+            <!-- ══ RODAPÉ ══════════════════════════════════════════════════ -->
+            <Border Grid.Row="2"
+                    BorderBrush="{StaticResource BorderDefault}"
+                    BorderThickness="0,1,0,0"
+                    Background="#FAFAFA"
+                    CornerRadius="0,0,14,14"
+                    Padding="22,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="* Campos obrigatórios"
+                            FontSize="11"
+                            Foreground="{StaticResource TextMuted}"
+                            VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1"
+                            Orientation="Horizontal">
+                        <Button Style="{StaticResource SecondaryBtn}"
+                                Command="{Binding CancelarCommand}"
+                                Content="Cancelar"
+                                Margin="0,0,8,0"/>
+                        <Button Style="{StaticResource PrimaryBtn}"
+                                Command="{Binding ConfirmarCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ContentSaveOutline"
+                                        Width="15"
+                                        Height="15"
+                                        VerticalAlignment="Center"
+                                        Margin="0,0,6,0"/>
+                                <TextBlock Text="Guardar utilizador"
+                                        VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Border>
+</Window>

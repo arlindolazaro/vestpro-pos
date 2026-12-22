@@ -1,0 +1,254 @@
+<UserControl x:Class="VestPro.WPF.Views.Customers.ClientesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <Grid Margin="24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="14"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="14"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Clientes"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="#1E1E2E"/>
+                <TextBlock Text="{Binding MensagemStatus}"
+                           FontSize="12"
+                           Foreground="#6B7280"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <TextBox Grid.Column="1"
+                     Width="240"
+                     Height="36"
+                     VerticalAlignment="Center"
+                     Text="{Binding TextoBusca, UpdateSourceTrigger=PropertyChanged}"
+                     materialDesign:HintAssist.Hint="Pesquisar cliente"
+                     materialDesign:TextFieldAssist.LeadingIcon="Magnify"
+                     VerticalContentAlignment="Center"/>
+        </Grid>
+
+        <!-- Cartões de resumo (compactos, uma linha) -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="#F8FAFC"
+                    CornerRadius="10"
+                    Padding="12,10"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding TotalClientes}"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="#0F172A"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="clientes"
+                               FontSize="12"
+                               Foreground="#64748B"
+                               Margin="6,0,0,0"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2"
+                    Background="#EEF2FF"
+                    CornerRadius="10"
+                    Padding="12,10"
+                    BorderBrush="#C7D2FE"
+                    BorderThickness="1">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding ClientesRecorrentes}"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="#312E81"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="recorrentes"
+                               FontSize="12"
+                               Foreground="#4338CA"
+                               Margin="6,0,0,0"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="4"
+                    Background="#ECFDF5"
+                    CornerRadius="10"
+                    Padding="12,10"
+                    BorderBrush="#A7F3D0"
+                    BorderThickness="1">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Total gasto:"
+                               FontSize="12"
+                               Foreground="#047857"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding ValorTotal, StringFormat='MZN {0:N2}'}"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="#065F46"
+                               Margin="6,0,0,0"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Lista + histórico -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.2*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="260"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="12"
+                    Padding="14"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1">
+                <Grid>
+                    <DataGrid ItemsSource="{Binding ClientesVisiveis}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              SelectedItem="{Binding ClienteSelecionado, Mode=TwoWay}"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              BorderThickness="0"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Visibility="{Binding TemClientes, Converter={StaticResource BoolToVis}}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Cliente"
+                                                Binding="{Binding Nome}"
+                                                MinWidth="110"
+                                                Width="*"/>
+                            <DataGridTextColumn Header="Telefone"
+                                                Binding="{Binding Telefone}"
+                                                Width="150"/>
+                            <DataGridTextColumn Header="Compras"
+                                                Binding="{Binding Compras}"
+                                                Width="80"/>
+                            <DataGridTextColumn Header="Total gasto"
+                                                Binding="{Binding TotalGasto, StringFormat='MZN {0:N2}'}"
+                                                Width="120"/>
+                            <DataGridTextColumn Header="Última compra"
+                                                Binding="{Binding UltimaCompra, StringFormat='dd/MM/yyyy'}"
+                                                Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Visibility="{Binding TemClientes, Converter={StaticResource InverseBoolToVis}}">
+                        <materialDesign:PackIcon Kind="AccountGroupOutline"
+                                                 Width="40"
+                                                 Height="40"
+                                                 Foreground="#D1D5DB"
+                                                 HorizontalAlignment="Center"/>
+                        <TextBlock Text="Sem clientes registados ainda"
+                                   FontSize="13"
+                                   Foreground="#9CA3AF"
+                                   Margin="0,10,0,0"/>
+                        <TextBlock Text="Registe o primeiro cliente ao fazer uma venda."
+                                   FontSize="12"
+                                   Foreground="#B0B7C3"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2"
+                    Background="White"
+                    CornerRadius="12"
+                    Padding="16"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1">
+                <Grid>
+                    <StackPanel Visibility="{Binding TemClienteSelecionado, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{Binding ClienteSelecionado.Nome}"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#0F172A"/>
+                        <TextBlock Text="{Binding ClienteSelecionado.Telefone}"
+                                   FontSize="12"
+                                   Foreground="#475569"
+                                   Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding ClienteSelecionado.VendedorNome, StringFormat='Vendedor: {0}'}"
+                                   FontSize="12"
+                                   Foreground="#94A3B8"
+                                   Margin="0,2,0,0"/>
+
+                        <Border Height="1"
+                                Background="#E2E8F0"
+                                Margin="0,12,0,12"/>
+
+                        <TextBlock Text="Histórico de compras"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#111827"
+                                   Margin="0,0,0,8"/>
+
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                      MaxHeight="420">
+                            <ItemsControl ItemsSource="{Binding HistoricoCompras}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,0,8"
+                                                Padding="10"
+                                                CornerRadius="8"
+                                                Background="#F8FAFC"
+                                                BorderBrush="#E2E8F0"
+                                                BorderThickness="1">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Data, StringFormat='dd/MM/yyyy HH:mm'}"
+                                                           FontSize="12"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#334155"/>
+                                                <TextBlock Text="{Binding Produtos}"
+                                                           FontSize="12"
+                                                           Foreground="#64748B"
+                                                           Margin="0,4,0,0"
+                                                           TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding Total, StringFormat='Total: MZN {0:N2}'}"
+                                                           FontSize="12"
+                                                           Foreground="#0F766E"
+                                                           Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+
+                    <TextBlock Text="Selecione um cliente para ver detalhes"
+                               FontSize="13"
+                               Foreground="#9CA3AF"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Visibility="{Binding TemClienteSelecionado, Converter={StaticResource InverseBoolToVis}}"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

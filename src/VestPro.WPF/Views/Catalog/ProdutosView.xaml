@@ -1,0 +1,1113 @@
+<UserControl x:Class="VestPro.WPF.Views.ProdutosView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Background="#F5F7FA">
+        <UserControl.Resources>
+                <SolidColorBrush x:Key="AccentBlue"
+                                 Color="#0099CC"/>
+                <SolidColorBrush x:Key="AccentBlueDark"
+                                 Color="#007AAA"/>
+                <SolidColorBrush x:Key="AccentBlueSoft"
+                                 Color="#E3F0F7"/>
+                <SolidColorBrush x:Key="TextPrimary"
+                                 Color="#1E1E2E"/>
+                <SolidColorBrush x:Key="TextSecondary"
+                                 Color="#6B7280"/>
+                <SolidColorBrush x:Key="TextMuted"
+                                 Color="#9CA3AF"/>
+                <SolidColorBrush x:Key="BorderDefault"
+                                 Color="#E0E4EA"/>
+                <SolidColorBrush x:Key="SuccessBg"
+                                 Color="#F0FDF4"/>
+                <SolidColorBrush x:Key="SuccessText"
+                                 Color="#166534"/>
+                <SolidColorBrush x:Key="DangerBg"
+                                 Color="#FEF2F2"/>
+                <SolidColorBrush x:Key="DangerText"
+                                 Color="#991B1B"/>
+                <SolidColorBrush x:Key="DangerAccent"
+                                 Color="#E53935"/>
+
+                <Style x:Key="PrimaryBtn"
+                       TargetType="Button">
+                        <Setter Property="Background"
+                                Value="{StaticResource AccentBlue}"/>
+                        <Setter Property="Foreground"
+                                Value="White"/>
+                        <Setter Property="BorderThickness"
+                                Value="0"/>
+                        <Setter Property="Padding"
+                                Value="18,10"/>
+                        <Setter Property="FontSize"
+                                Value="13"/>
+                        <Setter Property="FontWeight"
+                                Value="SemiBold"/>
+                        <Setter Property="Cursor"
+                                Value="Hand"/>
+                        <Setter Property="Template">
+                                <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        CornerRadius="8"
+                                                        Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver"
+                                                                 Value="True">
+                                                                <Setter Property="Background"
+                                                                        Value="{StaticResource AccentBlueDark}"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsEnabled"
+                                                                 Value="False">
+                                                                <Setter Property="Opacity"
+                                                                        Value="0.5"/>
+                                                        </Trigger>
+                                                </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                </Setter.Value>
+                        </Setter>
+                </Style>
+
+                <Style x:Key="SecondaryBtn"
+                       TargetType="Button">
+                        <Setter Property="Background"
+                                Value="White"/>
+                        <Setter Property="Foreground"
+                                Value="{StaticResource TextPrimary}"/>
+                        <Setter Property="BorderBrush"
+                                Value="{StaticResource BorderDefault}"/>
+                        <Setter Property="BorderThickness"
+                                Value="1"/>
+                        <Setter Property="Padding"
+                                Value="16,9"/>
+                        <Setter Property="FontSize"
+                                Value="13"/>
+                        <Setter Property="Cursor"
+                                Value="Hand"/>
+                        <Setter Property="Template">
+                                <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="8"
+                                                        Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver"
+                                                                 Value="True">
+                                                                <Setter Property="Background"
+                                                                        Value="#F0F3F8"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsEnabled"
+                                                                 Value="False">
+                                                                <Setter Property="Opacity"
+                                                                        Value="0.45"/>
+                                                        </Trigger>
+                                                </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                </Setter.Value>
+                        </Setter>
+                </Style>
+
+                <Style x:Key="DangerBtn"
+                       TargetType="Button">
+                        <Setter Property="Background"
+                                Value="#FEF2F2"/>
+                        <Setter Property="Foreground"
+                                Value="{StaticResource DangerAccent}"/>
+                        <Setter Property="BorderBrush"
+                                Value="#FECACA"/>
+                        <Setter Property="BorderThickness"
+                                Value="1"/>
+                        <Setter Property="Padding"
+                                Value="16,9"/>
+                        <Setter Property="FontSize"
+                                Value="13"/>
+                        <Setter Property="FontWeight"
+                                Value="SemiBold"/>
+                        <Setter Property="Cursor"
+                                Value="Hand"/>
+                        <Setter Property="Template">
+                                <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="8"
+                                                        Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver"
+                                                                 Value="True">
+                                                                <Setter Property="Background"
+                                                                        Value="#FCE4E4"/>
+                                                        </Trigger>
+                                                </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                </Setter.Value>
+                        </Setter>
+                </Style>
+
+                <Style x:Key="IconBtn"
+                       TargetType="Button">
+                        <Setter Property="Background"
+                                Value="Transparent"/>
+                        <Setter Property="BorderThickness"
+                                Value="0"/>
+                        <Setter Property="Padding"
+                                Value="5"/>
+                        <Setter Property="Cursor"
+                                Value="Hand"/>
+                        <Setter Property="Template">
+                                <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        CornerRadius="6"
+                                                        Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver"
+                                                                 Value="True">
+                                                                <Setter Property="Background"
+                                                                        Value="#F0F3F8"/>
+                                                        </Trigger>
+                                                </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                </Setter.Value>
+                        </Setter>
+                </Style>
+
+                <Style x:Key="ColHeader"
+                       TargetType="DataGridColumnHeader">
+                        <Setter Property="Background"
+                                Value="#F5F7FA"/>
+                        <Setter Property="Foreground"
+                                Value="{StaticResource TextMuted}"/>
+                        <Setter Property="FontSize"
+                                Value="11"/>
+                        <Setter Property="FontWeight"
+                                Value="SemiBold"/>
+                        <Setter Property="Padding"
+                                Value="14,12"/>
+                        <Setter Property="BorderBrush"
+                                Value="{StaticResource BorderDefault}"/>
+                        <Setter Property="BorderThickness"
+                                Value="0,0,0,1"/>
+                </Style>
+
+                <Style x:Key="ColCell"
+                       TargetType="DataGridCell">
+                        <Setter Property="BorderThickness"
+                                Value="0"/>
+                        <Setter Property="Padding"
+                                Value="14,0"/>
+                        <Setter Property="FocusVisualStyle"
+                                Value="{x:Null}"/>
+                        <Setter Property="Template">
+                                <Setter.Value>
+                                        <ControlTemplate TargetType="DataGridCell">
+                                                <Border Padding="{TemplateBinding Padding}"
+                                                        Background="Transparent">
+                                                        <ContentPresenter VerticalAlignment="Center"/>
+                                                </Border>
+                                        </ControlTemplate>
+                                </Setter.Value>
+                        </Setter>
+                </Style>
+
+                <Style x:Key="TableRow"
+                       TargetType="DataGridRow">
+                        <Setter Property="Background"
+                                Value="White"/>
+                        <Setter Property="BorderBrush"
+                                Value="{StaticResource BorderDefault}"/>
+                        <Setter Property="BorderThickness"
+                                Value="0,0,0,1"/>
+                        <Setter Property="MinHeight"
+                                Value="52"/>
+                        <Setter Property="Cursor"
+                                Value="Hand"/>
+                        <Style.Triggers>
+                                <Trigger Property="IsMouseOver"
+                                         Value="True">
+                                        <Setter Property="Background"
+                                                Value="#F0F3F8"/>
+                                </Trigger>
+                                <Trigger Property="IsSelected"
+                                         Value="True">
+                                        <Setter Property="Background"
+                                                Value="{StaticResource AccentBlueSoft}"/>
+                                </Trigger>
+                        </Style.Triggers>
+                </Style>
+
+                <Style x:Key="DetailLabel"
+                       TargetType="TextBlock">
+                        <Setter Property="FontSize"
+                                Value="10"/>
+                        <Setter Property="FontWeight"
+                                Value="SemiBold"/>
+                        <Setter Property="Foreground"
+                                Value="{StaticResource TextMuted}"/>
+                        <Setter Property="Margin"
+                                Value="0,0,0,3"/>
+                </Style>
+
+                <Style x:Key="DetailValue"
+                       TargetType="TextBlock">
+                        <Setter Property="FontSize"
+                                Value="13"/>
+                        <Setter Property="Foreground"
+                                Value="{StaticResource TextPrimary}"/>
+                        <Setter Property="TextWrapping"
+                                Value="Wrap"/>
+                </Style>
+        </UserControl.Resources>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+                <Grid Margin="32,28,32,32">
+                        <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="16"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                        <TextBlock Text="Produtos"
+                                                   FontSize="26"
+                                                   FontWeight="Bold"
+                                                   Foreground="{StaticResource TextPrimary}"/>
+                                        <TextBlock Text="Gerencie o catálogo de produtos da loja"
+                                                   FontSize="13"
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1"
+                                        Style="{StaticResource PrimaryBtn}"
+                                        Command="{Binding NovoCommand}"
+                                        VerticalAlignment="Center"
+                                        Visibility="{Binding EhGestor, Converter={StaticResource BoolToVis}}">
+                                        <StackPanel Orientation="Horizontal">
+                                                <materialDesign:PackIcon Kind="Plus"
+                                                                         Width="16"
+                                                                         Height="16"
+                                                                         VerticalAlignment="Center"
+                                                                         Margin="0,0,6,0"/>
+                                                <TextBlock Text="Novo produto"
+                                                           VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                </Button>
+                        </Grid>
+
+                        <Border Grid.Row="2"
+                                Background="White"
+                                BorderBrush="{StaticResource BorderDefault}"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="16,13">
+                                <Grid>
+                                        <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="240"/>
+                                                <ColumnDefinition Width="16"/>
+                                                <ColumnDefinition Width="170"/>
+                                                <ColumnDefinition Width="16"/>
+                                                <ColumnDefinition Width="170"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0"
+                                                Background="#F9FAFB"
+                                                BorderBrush="{StaticResource BorderDefault}"
+                                                BorderThickness="1"
+                                                CornerRadius="8"
+                                                Height="36">
+                                                <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <materialDesign:PackIcon Kind="Magnify"
+                                                                                 Width="14"
+                                                                                 Height="14"
+                                                                                 Foreground="{StaticResource TextMuted}"
+                                                                                 Margin="10,0,0,0"
+                                                                                 VerticalAlignment="Center"/>
+                                                        <TextBox Grid.Column="1"
+                                                                 BorderThickness="0"
+                                                                 Background="Transparent"
+                                                                 FontSize="12"
+                                                                 Padding="6,0"
+                                                                 VerticalContentAlignment="Center"
+                                                                 materialDesign:HintAssist.Hint="Pesquisar por nome..."
+                                                                 materialDesign:HintAssist.Foreground="{StaticResource TextMuted}"
+                                                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                                                 materialDesign:TextFieldAssist.DecorationVisibility="Hidden"
+                                                                 Text="{Binding TextoBusca, UpdateSourceTrigger=PropertyChanged}"/>
+                                                </Grid>
+                                        </Border>
+
+                                        <ComboBox Grid.Column="2"
+                                                  Padding="12,10"
+                                                  FontSize="13"
+                                                  materialDesign:HintAssist.Hint="Categoria"
+                                                  Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                                                  ItemsSource="{Binding CategoriasFiltro}"
+                                                  DisplayMemberPath="Nome"
+                                                  SelectedItem="{Binding CategoriaFiltro}"/>
+
+                                        <ComboBox Grid.Column="4"
+                                                  Padding="12,10"
+                                                  FontSize="13"
+                                                  materialDesign:HintAssist.Hint="Tipo"
+                                                  Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                                                  ItemsSource="{Binding TiposFiltro}"
+                                                  DisplayMemberPath="Label"
+                                                  SelectedItem="{Binding TipoFiltro}"/>
+
+                                        <CheckBox Grid.Column="6"
+                                                  Style="{StaticResource MaterialDesignCheckBox}"
+                                                  Content="Mostrar inactivos"
+                                                  Foreground="{StaticResource TextSecondary}"
+                                                  FontSize="13"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="{Binding MostrarInativos}"/>
+                                </Grid>
+                        </Border>
+
+                        <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0"
+                                        Background="White"
+                                        BorderBrush="{StaticResource BorderDefault}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        ClipToBounds="True">
+                                        <Grid>
+                                                <DataGrid x:Name="ProdutosGrid"
+                                                          ItemsSource="{Binding Produtos}"
+                                                          IsReadOnly="True"
+                                                          HeadersVisibility="Column"
+                                                          GridLinesVisibility="None"
+                                                          BorderThickness="0"
+                                                          RowStyle="{StaticResource TableRow}"
+                                                          CellStyle="{StaticResource ColCell}"
+                                                          ColumnHeaderStyle="{StaticResource ColHeader}"
+                                                          AutoGenerateColumns="False"
+                                                          SelectionMode="Single"
+                                                          CanUserResizeRows="False"
+                                                          CanUserReorderColumns="False"
+                                                          SelectionChanged="DataGrid_SelectionChanged"
+                                                          Background="White"
+                                                          VerticalScrollBarVisibility="Auto">
+                                                        <DataGrid.Columns>
+                                                                <DataGridTemplateColumn Header="CÓDIGO"
+                                                                                        Width="110">
+                                                                        <DataGridTemplateColumn.CellTemplate>
+                                                                                <DataTemplate>
+                                                                                        <Border Background="#F3F4F6"
+                                                                                                CornerRadius="5"
+                                                                                                Padding="7,3"
+                                                                                                HorizontalAlignment="Left">
+                                                                                                <TextBlock Text="{Binding CodigoAuto}"
+                                                                                                           FontSize="11"
+                                                                                                           FontWeight="SemiBold"
+                                                                                                           FontFamily="Consolas"
+                                                                                                           Foreground="#374151"/>
+                                                                                        </Border>
+                                                                                </DataTemplate>
+                                                                        </DataGridTemplateColumn.CellTemplate>
+                                                                </DataGridTemplateColumn>
+
+                                                                <DataGridTemplateColumn Header="TIPO"
+                                                                                        Width="90">
+                                                                        <DataGridTemplateColumn.CellTemplate>
+                                                                                <DataTemplate>
+                                                                                        <Border CornerRadius="5"
+                                                                                                Padding="8,3"
+                                                                                                HorizontalAlignment="Left">
+                                                                                                <Border.Style>
+                                                                                                        <Style TargetType="Border">
+                                                                                                                <Setter Property="Background"
+                                                                                                                        Value="#F0F9FF"/>
+                                                                                                                <Style.Triggers>
+                                                                                                                        <DataTrigger Binding="{Binding TipoProduto}"
+                                                                                                                                     Value="Perfume">
+                                                                                                                                <Setter Property="Background"
+                                                                                                                                        Value="#FEF3C7"/>
+                                                                                                                        </DataTrigger>
+                                                                                                                </Style.Triggers>
+                                                                                                        </Style>
+                                                                                                </Border.Style>
+                                                                                                <TextBlock FontSize="11"
+                                                                                                           FontWeight="SemiBold">
+                                                                                                        <TextBlock.Style>
+                                                                                                                <Style TargetType="TextBlock">
+                                                                                                                        <Setter Property="Text"
+                                                                                                                                Value="Vestuário"/>
+                                                                                                                        <Setter Property="Foreground"
+                                                                                                                                Value="#0369A1"/>
+                                                                                                                        <Style.Triggers>
+                                                                                                                                <DataTrigger Binding="{Binding TipoProduto}"
+                                                                                                                                             Value="Perfume">
+                                                                                                                                        <Setter Property="Text"
+                                                                                                                                                Value="Perfume"/>
+                                                                                                                                        <Setter Property="Foreground"
+                                                                                                                                                Value="#92400E"/>
+                                                                                                                                </DataTrigger>
+                                                                                                                        </Style.Triggers>
+                                                                                                                </Style>
+                                                                                                        </TextBlock.Style>
+                                                                                                </TextBlock>
+                                                                                        </Border>
+                                                                                </DataTemplate>
+                                                                        </DataGridTemplateColumn.CellTemplate>
+                                                                </DataGridTemplateColumn>
+
+                                                                <DataGridTemplateColumn Header="NOME"
+                                                                                        Width="*">
+                                                                        <DataGridTemplateColumn.CellTemplate>
+                                                                                <DataTemplate>
+                                                                                        <StackPanel VerticalAlignment="Center">
+                                                                                                <TextBlock Text="{Binding Nome}"
+                                                                                                           FontSize="13"
+                                                                                                           FontWeight="Medium"
+                                                                                                           Foreground="#111827"/>
+                                                                                                <TextBlock Text="{Binding Marca.Nome}"
+                                                                                                           FontSize="11"
+                                                                                                           Foreground="#9CA3AF"/>
+                                                                                        </StackPanel>
+                                                                                </DataTemplate>
+                                                                        </DataGridTemplateColumn.CellTemplate>
+                                                                </DataGridTemplateColumn>
+
+                                                                <DataGridTemplateColumn Header="CATEGORIA"
+                                                                                        Width="130">
+                                                                        <DataGridTemplateColumn.CellTemplate>
+                                                                                <DataTemplate>
+                                                                                        <Border Background="#F5F3FF"
+                                                                                                CornerRadius="5"
+                                                                                                Padding="8,4"
+                                                                                                HorizontalAlignment="Left">
+                                                                                                <TextBlock Text="{Binding Categoria.Nome}"
+                                                                                                           FontSize="12"
+                                                                                                           Foreground="#5B21B6"/>
+                                                                                        </Border>
+                                                                                </DataTemplate>
+                                                                        </DataGridTemplateColumn.CellTemplate>
+                                                                </DataGridTemplateColumn>
+
+                                                                <DataGridTemplateColumn Header="PREÇO VENDA"
+                                                                                        Width="120">
+                                                                        <DataGridTemplateColumn.CellTemplate>
+                                                                                <DataTemplate>
+                                                                                        <StackPanel VerticalAlignment="Center">
+                                                                                                <TextBlock FontSize="13"
+                                                                                                           FontWeight="SemiBold"
+                                                                                                           Foreground="#111827">
+                                                                           <Run Text="{Binding PrecoVenda, StringFormat={}{0:N2}}"/>
+                                                                           <Run Text=" MZN"
+                                                                                                        Foreground="#9CA3AF"
+                                                                                                        FontWeight="Normal"
+                                                                                                        FontSize="11"/>
+                                                                                                </TextBlock>
+                                                                                                <Border Background="#FEF9C3"
+                                                                                                        CornerRadius="4"
+                                                                                                        Padding="5,2"
+                                                                                                        HorizontalAlignment="Left"
+                                                                                                        Margin="0,2,0,0">
+                                                                                                        <Border.Style>
+                                                                                                                <Style TargetType="Border">
+                                                                                                                        <Setter Property="Visibility"
+                                                                                                                                Value="Collapsed"/>
+                                                                                                                        <Style.Triggers>
+                                                                                                                                <DataTrigger Binding="{Binding EmPromocao}"
+                                                                                                                                             Value="True">
+                                                                                                                                        <Setter Property="Visibility"
+                                                                                                                                                Value="Visible"/>
+                                                                                                                                </DataTrigger>
+                                                                                                                        </Style.Triggers>
+                                                                                                                </Style>
+                                                                                                        </Border.Style>
+                                                                                                        <TextBlock FontSize="10"
+                                                                                                                   FontWeight="SemiBold"
+                                                                                                                   Foreground="#92400E">
+                                                    <Run Text="Promo: "/>
+                                                    <Run Text="{Binding PrecoPromocional, StringFormat={}{0:N2}}"/>
+                                                    <Run Text=" MZN"/>
+                                                                                                        </TextBlock>
+                                                                                                </Border>
+                                                                                        </StackPanel>
+                                                                                </DataTemplate>
+                                                                        </DataGridTemplateColumn.CellTemplate>
+                                                                </DataGridTemplateColumn>
+
+                                                                <DataGridTemplateColumn Header="STOCK"
+                                                                                        Width="70">
+                                                                        <DataGridTemplateColumn.CellTemplate>
+                                                                                <DataTemplate>
+                                                                                        <TextBlock FontSize="13"
+                                                                                                   FontWeight="Medium"
+                                                                                                   Foreground="#111827"
+                                                                                                   VerticalAlignment="Center"
+                                                                                                   Text="{Binding Variacoes, Converter={StaticResource SumQuantidadeConverter}}"/>
+                                                                                </DataTemplate>
+                                                                        </DataGridTemplateColumn.CellTemplate>
+                                                                </DataGridTemplateColumn>
+
+                                                                <DataGridTemplateColumn Header="ESTADO"
+                                                                                        Width="95">
+                                                                        <DataGridTemplateColumn.CellTemplate>
+                                                                                <DataTemplate>
+                                                                                        <Border CornerRadius="20"
+                                                                                                Padding="10,4"
+                                                                                                HorizontalAlignment="Left"
+                                                                                                VerticalAlignment="Center">
+                                                                                                <Border.Style>
+                                                                                                        <Style TargetType="Border">
+                                                                                                                <Setter Property="Background"
+                                                                                                                        Value="{StaticResource DangerBg}"/>
+                                                                                                                <Style.Triggers>
+                                                                                                                        <DataTrigger Binding="{Binding Ativo}"
+                                                                                                                                     Value="True">
+                                                                                                                                <Setter Property="Background"
+                                                                                                                                        Value="{StaticResource SuccessBg}"/>
+                                                                                                                        </DataTrigger>
+                                                                                                                </Style.Triggers>
+                                                                                                        </Style>
+                                                                                                </Border.Style>
+                                                                                                <StackPanel Orientation="Horizontal">
+                                                                                                        <Ellipse Width="6"
+                                                                                                                 Height="6"
+                                                                                                                 Margin="0,0,5,0"
+                                                                                                                 VerticalAlignment="Center">
+                                                                                                                <Ellipse.Style>
+                                                                                                                        <Style TargetType="Ellipse">
+                                                                                                                                <Setter Property="Fill"
+                                                                                                                                        Value="{StaticResource DangerAccent}"/>
+                                                                                                                                <Style.Triggers>
+                                                                                                                                        <DataTrigger Binding="{Binding Ativo}"
+                                                                                                                                                     Value="True">
+                                                                                                                                                <Setter Property="Fill"
+                                                                                                                                                        Value="#16A34A"/>
+                                                                                                                                        </DataTrigger>
+                                                                                                                                </Style.Triggers>
+                                                                                                                        </Style>
+                                                                                                                </Ellipse.Style>
+                                                                                                        </Ellipse>
+                                                                                                        <TextBlock FontSize="11"
+                                                                                                                   FontWeight="SemiBold">
+                                                                                                                <TextBlock.Style>
+                                                                                                                        <Style TargetType="TextBlock">
+                                                                                                                                <Setter Property="Text"
+                                                                                                                                        Value="Inactivo"/>
+                                                                                                                                <Setter Property="Foreground"
+                                                                                                                                        Value="{StaticResource DangerText}"/>
+                                                                                                                                <Style.Triggers>
+                                                                                                                                        <DataTrigger Binding="{Binding Ativo}"
+                                                                                                                                                     Value="True">
+                                                                                                                                                <Setter Property="Text"
+                                                                                                                                                        Value="Activo"/>
+                                                                                                                                                <Setter Property="Foreground"
+                                                                                                                                                        Value="{StaticResource SuccessText}"/>
+                                                                                                                                        </DataTrigger>
+                                                                                                                                </Style.Triggers>
+                                                                                                                        </Style>
+                                                                                                                </TextBlock.Style>
+                                                                                                        </TextBlock>
+                                                                                                </StackPanel>
+                                                                                        </Border>
+                                                                                </DataTemplate>
+                                                                        </DataGridTemplateColumn.CellTemplate>
+                                                                </DataGridTemplateColumn>
+                                                        </DataGrid.Columns>
+                                                </DataGrid>
+
+                                                <StackPanel VerticalAlignment="Center"
+                                                            HorizontalAlignment="Center"
+                                                            Margin="0,60,0,60"
+                                                            Visibility="{Binding SemResultados, Converter={StaticResource BoolToVis}}">
+                                                        <Border Width="64"
+                                                                Height="64"
+                                                                Background="#F3F4F6"
+                                                                CornerRadius="16"
+                                                                HorizontalAlignment="Center">
+                                                                <materialDesign:PackIcon Kind="PackageVariantClosedRemove"
+                                                                                         Width="30"
+                                                                                         Height="30"
+                                                                                         Foreground="#D1D5DB"
+                                                                                         HorizontalAlignment="Center"
+                                                                                         VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <TextBlock Text="Nenhum produto encontrado"
+                                                                   FontSize="15"
+                                                                   FontWeight="Medium"
+                                                                   Foreground="#374151"
+                                                                   HorizontalAlignment="Center"
+                                                                   Margin="0,16,0,6"/>
+                                                        <TextBlock Text="Ajuste os filtros ou adicione um novo produto."
+                                                                   FontSize="13"
+                                                                   Foreground="{StaticResource TextMuted}"
+                                                                   HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                        </Grid>
+                                </Border>
+
+                                <!-- ═══════════════════════════════════════════════════════
+                 PAINEL DE DETALHE
+                 ═══════════════════════════════════════════════════════ -->
+                                <Border Grid.Column="1"
+                                        Width="300"
+                                        Margin="12,0,0,0"
+                                        Background="White"
+                                        BorderBrush="{StaticResource BorderDefault}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Visibility="{Binding PainelVisivel, Converter={StaticResource BoolToVis}}">
+
+                                        <Grid>
+                                                <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+
+                                                <StackPanel Grid.Row="0"
+                                                            Margin="16,14,16,0"
+                                                            DataContext="{Binding ProdutoSelecionado}">
+
+                                                        <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="72"/>
+                                                                        <ColumnDefinition Width="10"/>
+                                                                        <ColumnDefinition Width="*"/>
+                                                                        <ColumnDefinition Width="Auto"/>
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <Border Grid.Column="0"
+                                                                        Width="72"
+                                                                        Height="72"
+                                                                        CornerRadius="10"
+                                                                        Background="#F3F4F6"
+                                                                        BorderBrush="{StaticResource BorderDefault}"
+                                                                        BorderThickness="1"
+                                                                        ClipToBounds="True">
+                                                                        <Grid>
+                                                                                <StackPanel HorizontalAlignment="Center"
+                                                                                            VerticalAlignment="Center"
+                                                                                            Visibility="{Binding FotoPath, Converter={StaticResource NullToVisInverse}}">
+                                                                                        <materialDesign:PackIcon Kind="ImageOutline"
+                                                                                                                 Width="28"
+                                                                                                                 Height="28"
+                                                                                                                 Foreground="#D1D5DB"
+                                                                                                                 HorizontalAlignment="Center"/>
+                                                                                </StackPanel>
+                                                                                <Image Stretch="UniformToFill"
+                                                                                       Visibility="{Binding FotoPath, Converter={StaticResource NullToVis}}">
+                                                                                        <Image.Source>
+                                                                                                <Binding Path="FotoPath"
+                                                                                                         Converter="{StaticResource FotoPathToImageConverter}"/>
+                                                                                        </Image.Source>
+                                                                                </Image>
+                                                                        </Grid>
+                                                                </Border>
+
+                                                                <StackPanel Grid.Column="2"
+                                                                            VerticalAlignment="Center">
+                                                                        <TextBlock Text="{Binding Nome}"
+                                                                                   FontSize="14"
+                                                                                   FontWeight="Bold"
+                                                                                   Foreground="{StaticResource TextPrimary}"
+                                                                                   TextWrapping="Wrap"
+                                                                                   LineHeight="18"/>
+                                                                        <Border Background="#F3F4F6"
+                                                                                CornerRadius="4"
+                                                                                Padding="6,2"
+                                                                                HorizontalAlignment="Left"
+                                                                                Margin="0,4,0,0">
+                                                                                <TextBlock Text="{Binding CodigoAuto}"
+                                                                                           FontSize="10"
+                                                                                           FontWeight="SemiBold"
+                                                                                           FontFamily="Consolas"
+                                                                                           Foreground="#374151"/>
+                                                                        </Border>
+
+                                                                        <StackPanel Orientation="Horizontal"
+                                                                                    Margin="0,5,0,0">
+                                                                                <Border CornerRadius="4"
+                                                                                        Padding="6,2"
+                                                                                        Margin="0,0,5,0">
+                                                                                        <Border.Style>
+                                                                                                <Style TargetType="Border">
+                                                                                                        <Setter Property="Background"
+                                                                                                                Value="#F0F9FF"/>
+                                                                                                        <Style.Triggers>
+                                                                                                                <DataTrigger Binding="{Binding TipoProduto}"
+                                                                                                                             Value="Perfume">
+                                                                                                                        <Setter Property="Background"
+                                                                                                                                Value="#FEF3C7"/>
+                                                                                                                </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                </Style>
+                                                                                        </Border.Style>
+                                                                                        <TextBlock FontSize="10"
+                                                                                                   FontWeight="SemiBold">
+                                                                                                <TextBlock.Style>
+                                                                                                        <Style TargetType="TextBlock">
+                                                                                                                <Setter Property="Text"
+                                                                                                                        Value="Vestuário"/>
+                                                                                                                <Setter Property="Foreground"
+                                                                                                                        Value="#0369A1"/>
+                                                                                                                <Style.Triggers>
+                                                                                                                        <DataTrigger Binding="{Binding TipoProduto}"
+                                                                                                                                     Value="Perfume">
+                                                                                                                                <Setter Property="Text"
+                                                                                                                                        Value="Perfume"/>
+                                                                                                                                <Setter Property="Foreground"
+                                                                                                                                        Value="#92400E"/>
+                                                                                                                        </DataTrigger>
+                                                                                                                </Style.Triggers>
+                                                                                                        </Style>
+                                                                                                </TextBlock.Style>
+                                                                                        </TextBlock>
+                                                                                </Border>
+
+                                                                                <Border CornerRadius="20"
+                                                                                        Padding="7,2">
+                                                                                        <Border.Style>
+                                                                                                <Style TargetType="Border">
+                                                                                                        <Setter Property="Background"
+                                                                                                                Value="{StaticResource DangerBg}"/>
+                                                                                                        <Style.Triggers>
+                                                                                                                <DataTrigger Binding="{Binding Ativo}"
+                                                                                                                             Value="True">
+                                                                                                                        <Setter Property="Background"
+                                                                                                                                Value="{StaticResource SuccessBg}"/>
+                                                                                                                </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                </Style>
+                                                                                        </Border.Style>
+                                                                                        <StackPanel Orientation="Horizontal">
+                                                                                                <Ellipse Width="5"
+                                                                                                         Height="5"
+                                                                                                         Margin="0,0,4,0"
+                                                                                                         VerticalAlignment="Center">
+                                                                                                        <Ellipse.Style>
+                                                                                                                <Style TargetType="Ellipse">
+                                                                                                                        <Setter Property="Fill"
+                                                                                                                                Value="{StaticResource DangerAccent}"/>
+                                                                                                                        <Style.Triggers>
+                                                                                                                                <DataTrigger Binding="{Binding Ativo}"
+                                                                                                                                             Value="True">
+                                                                                                                                        <Setter Property="Fill"
+                                                                                                                                                Value="#16A34A"/>
+                                                                                                                                </DataTrigger>
+                                                                                                                        </Style.Triggers>
+                                                                                                                </Style>
+                                                                                                        </Ellipse.Style>
+                                                                                                </Ellipse>
+                                                                                                <TextBlock FontSize="10"
+                                                                                                           FontWeight="SemiBold">
+                                                                                                        <TextBlock.Style>
+                                                                                                                <Style TargetType="TextBlock">
+                                                                                                                        <Setter Property="Text"
+                                                                                                                                Value="Inactivo"/>
+                                                                                                                        <Setter Property="Foreground"
+                                                                                                                                Value="{StaticResource DangerText}"/>
+                                                                                                                        <Style.Triggers>
+                                                                                                                                <DataTrigger Binding="{Binding Ativo}"
+                                                                                                                                             Value="True">
+                                                                                                                                        <Setter Property="Text"
+                                                                                                                                                Value="Activo"/>
+                                                                                                                                        <Setter Property="Foreground"
+                                                                                                                                                Value="{StaticResource SuccessText}"/>
+                                                                                                                                </DataTrigger>
+                                                                                                                        </Style.Triggers>
+                                                                                                                </Style>
+                                                                                                        </TextBlock.Style>
+                                                                                                </TextBlock>
+                                                                                        </StackPanel>
+                                                                                </Border>
+                                                                        </StackPanel>
+                                                                </StackPanel>
+
+                                                                <Button Grid.Column="3"
+                                                                        Style="{StaticResource IconBtn}"
+                                                                        Command="{Binding DataContext.FecharPainelCommand,
+                                          RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                        VerticalAlignment="Top"
+                                                                        Margin="0,-2,0,0"
+                                                                        ToolTip="Fechar">
+                                                                        <materialDesign:PackIcon Kind="Close"
+                                                                                                 Width="14"
+                                                                                                 Height="14"
+                                                                                                 Foreground="{StaticResource TextMuted}"/>
+                                                                </Button>
+                                                        </Grid>
+
+                                                        <Border Height="1"
+                                                                Background="{StaticResource BorderDefault}"
+                                                                Margin="0,12,0,12"/>
+
+                                                        <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition/>
+                                                                        <ColumnDefinition/>
+                                                                </Grid.ColumnDefinitions>
+                                                                <StackPanel Grid.Column="0"
+                                                                            Margin="0,0,6,0">
+                                                                        <TextBlock Text="MARCA"
+                                                                                   Style="{StaticResource DetailLabel}"/>
+                                                                        <TextBlock Text="{Binding Marca.Nome}"
+                                                                                   Style="{StaticResource DetailValue}"
+                                                                                   FontSize="12"/>
+                                                                </StackPanel>
+                                                                <StackPanel Grid.Column="1">
+                                                                        <TextBlock Text="CATEGORIA"
+                                                                                   Style="{StaticResource DetailLabel}"/>
+                                                                        <Border Background="#F5F3FF"
+                                                                                CornerRadius="4"
+                                                                                Padding="7,3"
+                                                                                HorizontalAlignment="Left">
+                                                                                <TextBlock Text="{Binding Categoria.Nome}"
+                                                                                           FontSize="11"
+                                                                                           Foreground="#5B21B6"/>
+                                                                        </Border>
+                                                                </StackPanel>
+                                                        </Grid>
+
+                                                        <Grid Margin="0,10,0,0">
+                                                                <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition/>
+                                                                        <ColumnDefinition/>
+                                                                </Grid.ColumnDefinitions>
+                                                                <StackPanel Grid.Column="0"
+                                                                            Margin="0,0,6,0">
+                                                                        <TextBlock Text="PREÇO COMPRA"
+                                                                                   Style="{StaticResource DetailLabel}"/>
+                                                                        <TextBlock FontSize="12"
+                                                                                   Foreground="{StaticResource TextPrimary}">
+                                                         <Run Text="{Binding PrecoCompra, StringFormat={}{0:N2}}"/>
+                                                         <Run Text=" MZN"
+                                                                                FontSize="10"
+                                                                                Foreground="{StaticResource TextMuted}"/>
+                                                                        </TextBlock>
+                                                                </StackPanel>
+                                                                <StackPanel Grid.Column="1">
+                                                                        <TextBlock Text="PREÇO VENDA"
+                                                                                   Style="{StaticResource DetailLabel}"/>
+                                                                        <TextBlock FontSize="13"
+                                                                                   FontWeight="Bold"
+                                                                                   Foreground="#0099CC">
+                                                                 <Run Text="{Binding PrecoVenda, StringFormat={}{0:N2}}"/>
+                                                                 <Run Text=" MZN"
+                                                                                FontSize="10"
+                                                                                FontWeight="Normal"
+                                                                                Foreground="{StaticResource TextMuted}"/>
+                                                                        </TextBlock>
+                                                                        <Border Background="#FEF9C3"
+                                                                                CornerRadius="4"
+                                                                                Padding="5,2"
+                                                                                HorizontalAlignment="Left"
+                                                                                Margin="0,2,0,0">
+                                                                                <Border.Style>
+                                                                                        <Style TargetType="Border">
+                                                                                                <Setter Property="Visibility"
+                                                                                                        Value="Collapsed"/>
+                                                                                                <Style.Triggers>
+                                                                                                        <DataTrigger Binding="{Binding EmPromocao}"
+                                                                                                                     Value="True">
+                                                                                                                <Setter Property="Visibility"
+                                                                                                                        Value="Visible"/>
+                                                                                                        </DataTrigger>
+                                                                                                </Style.Triggers>
+                                                                                        </Style>
+                                                                                </Border.Style>
+                                                                                <TextBlock FontSize="10"
+                                                                                           FontWeight="SemiBold"
+                                                                                           Foreground="#92400E">
+                                        <Run Text="Promo: MZN "/>
+                                        <Run Text="{Binding PrecoPromocional, StringFormat={}{0:N2}}"/>
+                                                                                </TextBlock>
+                                                                        </Border>
+                                                                </StackPanel>
+                                                        </Grid>
+
+                                                        <Grid Margin="0,10,0,0">
+                                                                <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition/>
+                                                                        <ColumnDefinition/>
+                                                                </Grid.ColumnDefinitions>
+                                                                <StackPanel Grid.Column="0">
+                                                                        <TextBlock Text="STOCK TOTAL"
+                                                                                   Style="{StaticResource DetailLabel}"/>
+                                                                        <TextBlock FontSize="18"
+                                                                                   FontWeight="Bold"
+                                                                                   Foreground="{StaticResource TextPrimary}"
+                                                                                   Text="{Binding Variacoes, Converter={StaticResource SumQuantidadeConverter}}"/>
+                                                                </StackPanel>
+                                                                <StackPanel Grid.Column="1">
+                                                                        <TextBlock Style="{StaticResource DetailLabel}">
+                                    <Run Text="VARIAÇÕES ("/>
+                                    <Run Text="{Binding Variacoes.Count, Mode=OneWay}"/>
+                                    <Run Text=")"/>
+                                                                        </TextBlock>
+                                                                        <ItemsControl ItemsSource="{Binding Variacoes}">
+                                                                                <ItemsControl.ItemsPanel>
+                                                                                        <ItemsPanelTemplate>
+                                                                                                <WrapPanel/>
+                                                                                        </ItemsPanelTemplate>
+                                                                                </ItemsControl.ItemsPanel>
+                                                                                <ItemsControl.ItemTemplate>
+                                                                                        <DataTemplate>
+                                                                                                <Border Background="#F0F9FF"
+                                                                                                        CornerRadius="4"
+                                                                                                        Padding="5,2"
+                                                                                                        Margin="0,0,3,3">
+                                                                                                        <TextBlock FontSize="10"
+                                                                                                                   Foreground="#0369A1">
+                                                                                                                <TextBlock.Style>
+                                                                                                                        <Style TargetType="TextBlock">
+                                                                                                                                <Setter Property="Text"
+                                                                                                                                        Value="{Binding Cor.Nome}"/>
+                                                                                                                                <Style.Triggers>
+                                                                                                                                        <DataTrigger Binding="{Binding TipoProduto}"
+                                                                                                                                                     Value="Perfume">
+                                                                                                                                                <Setter Property="Text">
+                                                                                                                                                        <Setter.Value>
+                                                                                                                                                                <MultiBinding StringFormat="{}{0}ml">
+                                                                                                                                                                        <Binding Path="VolumeMl"/>
+                                                                                                                                                                </MultiBinding>
+                                                                                                                                                        </Setter.Value>
+                                                                                                                                                </Setter>
+                                                                                                                                        </DataTrigger>
+                                                                                                                                </Style.Triggers>
+                                                                                                                        </Style>
+                                                                                                                </TextBlock.Style>
+                                                                                                        </TextBlock>
+                                                                                                </Border>
+                                                                                        </DataTemplate>
+                                                                                </ItemsControl.ItemTemplate>
+                                                                        </ItemsControl>
+                                                                </StackPanel>
+                                                        </Grid>
+
+                                                </StackPanel>
+
+                                                <Border Grid.Row="1"
+                                                        BorderBrush="{StaticResource BorderDefault}"
+                                                        BorderThickness="0,1,0,0"
+                                                        Background="#FAFAFA"
+                                                        CornerRadius="0,0,12,12"
+                                                        Padding="14,12"
+                                                        Visibility="{Binding EhGestor, Converter={StaticResource BoolToVis}}">
+                                                        <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition/>
+                                                                        <ColumnDefinition Width="8"/>
+                                                                        <ColumnDefinition/>
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <Button Grid.Column="0"
+                                                                        Style="{StaticResource DangerBtn}"
+                                                                        Command="{Binding ExcluirCommand}"
+                                                                        CommandParameter="{Binding ProdutoSelecionado}">
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                                <materialDesign:PackIcon Kind="TrashCanOutline"
+                                                                                                         Width="14"
+                                                                                                         Height="14"
+                                                                                                         VerticalAlignment="Center"
+                                                                                                         Margin="0,0,5,0"/>
+                                                                                <TextBlock Text="Remover"
+                                                                                           FontSize="12"
+                                                                                           VerticalAlignment="Center"/>
+                                                                        </StackPanel>
+                                                                </Button>
+
+                                                                <Button Grid.Column="2"
+                                                                        Style="{StaticResource PrimaryBtn}"
+                                                                        Command="{Binding EditarCommand}"
+                                                                        CommandParameter="{Binding ProdutoSelecionado}">
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                                <materialDesign:PackIcon Kind="PencilOutline"
+                                                                                                         Width="14"
+                                                                                                         Height="14"
+                                                                                                         VerticalAlignment="Center"
+                                                                                                         Margin="0,0,5,0"/>
+                                                                                <TextBlock Text="Editar"
+                                                                                           FontSize="12"
+                                                                                           VerticalAlignment="Center"/>
+                                                                        </StackPanel>
+                                                                </Button>
+                                                        </Grid>
+                                                </Border>
+                                        </Grid>
+                                </Border>
+                        </Grid>
+
+                        <Grid Grid.Row="5"
+                              Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding TextoPaginacao}"
+                                           FontSize="13"
+                                           Foreground="{StaticResource TextSecondary}"
+                                           VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1"
+                                            Orientation="Horizontal">
+                                        <Button Style="{StaticResource SecondaryBtn}"
+                                                Command="{Binding PaginaAnteriorCommand}"
+                                                IsEnabled="{Binding PodeVoltar}">
+                                                <StackPanel Orientation="Horizontal">
+                                                        <materialDesign:PackIcon Kind="ChevronLeft"
+                                                                                 Width="16"
+                                                                                 Height="16"
+                                                                                 VerticalAlignment="Center"
+                                                                                 Margin="0,0,4,0"/>
+                                                        <TextBlock Text="Anterior"
+                                                                   VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                        </Button>
+                                        <Button Style="{StaticResource SecondaryBtn}"
+                                                Command="{Binding PaginaSeguinteCommand}"
+                                                IsEnabled="{Binding PodeAvancar}"
+                                                Margin="8,0,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="Seguinte"
+                                                                   VerticalAlignment="Center"/>
+                                                        <materialDesign:PackIcon Kind="ChevronRight"
+                                                                                 Width="16"
+                                                                                 Height="16"
+                                                                                 VerticalAlignment="Center"
+                                                                                 Margin="4,0,0,0"/>
+                                                </StackPanel>
+                                        </Button>
+                                </StackPanel>
+                        </Grid>
+                </Grid>
+        </ScrollViewer>
+</UserControl>

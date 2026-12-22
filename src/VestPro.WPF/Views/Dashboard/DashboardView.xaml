@@ -1,0 +1,317 @@
+﻿<UserControl x:Class="VestPro.WPF.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:VestPro.WPF.Controls"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="14"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ═══ Banner ═══ -->
+            <Border Grid.Row="0"
+                    Background="#0F172A"
+                    CornerRadius="24"
+                    Padding="28,24">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="24"
+                                      ShadowDepth="6"
+                                      Opacity="0.18"
+                                      Color="#0F172A"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Painel de gestão"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="White"/>
+                        <TextBlock Text="Resumo operacional, vendas e desempenho do dia"
+                                   FontSize="13"
+                                   Foreground="#94A7C4"
+                                   Margin="0,6,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <StackPanel HorizontalAlignment="Right"
+                                    Margin="0,0,16,0">
+                            <TextBlock Text="{Binding DataAtual}"
+                                       FontSize="12"
+                                       Foreground="#8DA0BE"
+                                       HorizontalAlignment="Right"/>
+                            <TextBlock Text="{Binding HoraAtual}"
+                                       FontSize="22"
+                                       FontWeight="SemiBold"
+                                       Foreground="#67D8FF"
+                                       HorizontalAlignment="Right"
+                                       Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Width="52"
+                                Height="52"
+                                CornerRadius="16"
+                                Background="#1B2C4E">
+                            <materialDesign:PackIcon Kind="ChartBoxOutline"
+                                                     Width="26"
+                                                     Height="26"
+                                                     Foreground="#67D8FF"
+                                                     HorizontalAlignment="Center"
+                                                     VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <ProgressBar Grid.Row="1"
+                         Height="4"
+                         IsIndeterminate="True"
+                         Visibility="{Binding Carregando, Converter={StaticResource BoolToVis}}"
+                         Foreground="#0099CC"
+                         Background="#E3F2FD"/>
+
+            <!-- ═══ KPIs — grelha fixa 4x2, sem itens soltos ═══ -->
+            <WrapPanel Grid.Row="2"
+                       Orientation="Horizontal">
+                <controls:KpiCard IconKind="Hanger"
+                                  Label="Produtos activos"
+                                  Value="{Binding TotalProdutos}"/>
+                <controls:KpiCard IconKind="Warehouse"
+                                  Label="Total em estoque"
+                                  Value="{Binding TotalEmEstoque}"/>
+                <controls:KpiCard IconKind="AlertCircleOutline"
+                                  Label="Estoque baixo"
+                                  AccentColor="#E53935"
+                                  AccentBackground="#FFEBEE"
+                                  Value="{Binding ProdutosEstoqueBaixo}"/>
+                <controls:KpiCard IconKind="CartArrowRight"
+                                  Label="Vendas hoje"
+                                  Value="{Binding VendasHoje}"/>
+                <controls:KpiCard IconKind="CashMultiple"
+                                  Label="Receita hoje"
+                                  AccentColor="#2E7D32"
+                                  AccentBackground="#E8F5E9"
+                                  Value="{Binding ReceitaHoje, StringFormat={}{0:N2} MZN}"/>
+                <controls:KpiCard IconKind="CalendarMonth"
+                                  Label="Receita do mês"
+                                  AccentColor="#2E7D32"
+                                  AccentBackground="#E8F5E9"
+                                  Value="{Binding ReceitaMes, StringFormat={}{0:N2} MZN}"/>
+                <controls:KpiCard IconKind="Percent"
+                                  Label="Ticket médio hoje"
+                                  Value="{Binding TicketMedioHoje, StringFormat={}{0:N2} MZN}"/>
+                <controls:KpiCard IconKind="TrendingUp"
+                                  Label="Lucro 7 dias"
+                                  AccentColor="#2E7D32"
+                                  AccentBackground="#E8F5E9"
+                                  Value="{Binding LucroUltimos7Dias, StringFormat={}{0:N2} MZN}"/>
+            </WrapPanel>
+
+            <!-- ═══ Tendência de vendas ═══ -->
+            <materialDesign:Card Grid.Row="4"
+                                 Padding="24"
+                                 Margin="0"
+                                 UniformCornerRadius="20"
+                                 Background="White">
+                <materialDesign:Card.Effect>
+                    <DropShadowEffect BlurRadius="18"
+                                      ShadowDepth="2"
+                                      Opacity="0.06"
+                                      Color="#172033"/>
+                </materialDesign:Card.Effect>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="Tendência de vendas"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#172033"/>
+                        <TextBlock Text="Últimos 7 dias"
+                                   FontSize="12"
+                                   Foreground="#6B7280"
+                                   Margin="0,2,0,20"/>
+
+                        <TextBlock Text="RECEITA"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Foreground="#9CA3AF"/>
+                        <TextBlock FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="#172033"
+                                   Margin="0,2,0,16">
+                            <Run Text="{Binding ReceitaUltimos7Dias, StringFormat={}{0:N0}}"/><Run Text=" MZN"/>
+                        </TextBlock>
+
+                        <TextBlock Text="LUCRO"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Foreground="#9CA3AF"/>
+                        <TextBlock FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="#0F9D58"
+                                   Margin="0,2,0,0">
+                            <Run Text="{Binding LucroUltimos7Dias, StringFormat={}{0:N0}}"/><Run Text=" MZN"/>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <ItemsControl Grid.Column="1"
+                                  Margin="24,0,0,0"
+                                  ItemsSource="{Binding VendasUltimos7Dias}"
+                                  VerticalAlignment="Bottom">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="6,0"
+                                            VerticalAlignment="Bottom">
+                                    <TextBlock Text="{Binding Total, StringFormat={}{0:N0}}"
+                                               HorizontalAlignment="Center"
+                                               FontSize="11"
+                                               FontWeight="SemiBold"
+                                               Foreground="#172033"
+                                               Margin="0,0,0,6"/>
+                                    <Border Height="140"
+                                            CornerRadius="10"
+                                            VerticalAlignment="Bottom"
+                                            Background="#F1F6FC">
+                                        <Border VerticalAlignment="Bottom"
+                                                Height="{Binding Altura}"
+                                                CornerRadius="8"
+                                                Margin="6">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background"
+                                                            Value="#0099CC"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding EhHoje}"
+                                                                     Value="True">
+                                                            <Setter Property="Background"
+                                                                    Value="#0F172A"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                        </Border>
+                                    </Border>
+                                    <TextBlock Text="{Binding Label}"
+                                               HorizontalAlignment="Center"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="#172033"
+                                               Margin="0,10,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </materialDesign:Card>
+
+            <!-- ═══ Top 5 produtos ═══ -->
+            <materialDesign:Card Grid.Row="6"
+                                 Padding="24"
+                                 Margin="0"
+                                 UniformCornerRadius="20"
+                                 Background="White">
+                <materialDesign:Card.Effect>
+                    <DropShadowEffect BlurRadius="18"
+                                      ShadowDepth="2"
+                                      Opacity="0.06"
+                                      Color="#172033"/>
+                </materialDesign:Card.Effect>
+                <StackPanel>
+                    <TextBlock Text="Top 5 produtos mais vendidos"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="#172033"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Text="Neste mês"
+                               FontSize="12"
+                               Foreground="#6B7280"
+                               Margin="0,0,0,16"/>
+
+                    <ItemsControl ItemsSource="{Binding MaisVendidos}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Width="26"
+                                            Height="26"
+                                            CornerRadius="13"
+                                            Background="#EAF5FF"
+                                            Margin="0,0,12,0">
+                                        <TextBlock Text="{Binding Posicao}"
+                                                   FontSize="12"
+                                                   FontWeight="Bold"
+                                                   Foreground="#0099CC"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <Border Grid.Column="1"
+                                            Width="44"
+                                            Height="44"
+                                            CornerRadius="12"
+                                            Background="#F3F4F6"
+                                            Margin="0,0,12,0">
+                                        <Image Stretch="UniformToFill"
+                                               Source="{Binding FotoPath, Converter={StaticResource FotoPathToImageConverter}}"/>
+                                    </Border>
+
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding Nome}"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="#172033"
+                                               VerticalAlignment="Center"/>
+
+                                    <Border Grid.Column="3"
+                                            Background="#EAF5FF"
+                                            CornerRadius="8"
+                                            Padding="10,4">
+                                        <TextBlock Foreground="#0099CC"
+                                                   FontSize="13"
+                                                   FontWeight="Bold">
+                                            <Run Text="{Binding QuantidadeVendida}"/><Run Text=" un."/>
+                                        </TextBlock>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="Ainda não há vendas registadas este mês."
+                               FontSize="13"
+                               Foreground="#9CA3AF"
+                               HorizontalAlignment="Center"
+                               Margin="0,12"
+                               Visibility="{Binding SemMaisVendidos, Converter={StaticResource BoolToVis}}"/>
+                </StackPanel>
+            </materialDesign:Card>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

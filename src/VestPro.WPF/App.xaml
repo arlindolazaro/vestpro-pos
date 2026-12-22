@@ -1,0 +1,284 @@
+﻿<Application x:Class="VestPro.WPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:converters="clr-namespace:VestPro.WPF.Converters"
+             ShutdownMode="OnExplicitShutdown">
+        <Application.Resources>
+                <ResourceDictionary>
+                        <ResourceDictionary.MergedDictionaries>
+                                <materialDesign:BundledTheme BaseTheme="Light"
+                                                             PrimaryColor="Blue"
+                                                             SecondaryColor="LightBlue"/>
+                                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign2.Defaults.xaml"/>
+                        </ResourceDictionary.MergedDictionaries>
+
+                        <!-- ═══════════════════════════════════════════
+                 PALETA VESTPRO — CORPORATIVA
+                 Dominante  (60%): #F5F7FA  Fundo suave
+                 Secundária (30%): #1A2B4C  Azul Marinho (menu)
+                 Acção      (10%): #0099CC  Azul Ciano (botões)
+                 Texto principal : #1E1E2E
+                 Erro            : #E53935
+                 Sucesso         : #2E7D32
+                 Bordas          : #E0E4EA
+            ═══════════════════════════════════════════ -->
+
+                        <!-- CORES COMO RECURSOS REUTILIZÁVEIS -->
+                        <SolidColorBrush x:Key="BrushFundo"
+                                         Color="#F5F7FA"/>
+                        <SolidColorBrush x:Key="BrushMenu"
+                                         Color="#1A2B4C"/>
+                        <SolidColorBrush x:Key="BrushMenuHover"
+                                         Color="#243660"/>
+                        <SolidColorBrush x:Key="BrushMenuAtivo"
+                                         Color="#0099CC"/>
+                        <SolidColorBrush x:Key="BrushAcao"
+                                         Color="#0099CC"/>
+                        <SolidColorBrush x:Key="BrushAcaoHover"
+                                         Color="#007AAA"/>
+                        <SolidColorBrush x:Key="BrushTexto"
+                                         Color="#1E1E2E"/>
+                        <SolidColorBrush x:Key="BrushTextoSuave"
+                                         Color="#6B7280"/>
+                        <SolidColorBrush x:Key="BrushErro"
+                                         Color="#E53935"/>
+                        <SolidColorBrush x:Key="BrushSucesso"
+                                         Color="#2E7D32"/>
+                        <SolidColorBrush x:Key="BrushBorda"
+                                         Color="#E0E4EA"/>
+                        <SolidColorBrush x:Key="BrushBranco"
+                                         Color="#FFFFFF"/>
+                        <SolidColorBrush x:Key="BrushLinhaTabela"
+                                         Color="#F0F3F8"/>
+                        <SolidColorBrush x:Key="BrushSelecao"
+                                         Color="#E3F0F7"/>
+
+                        <!-- CONVERSORES -->
+                        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+                        <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis"/>
+                        <converters:EnumEqualsToVisibilityConverter x:Key="EnumEqualsToVis"/>
+                        <converters:ObjectEqualsToBooleanMultiConverter x:Key="ObjectEqualsToBooleanMultiConverter"/>
+                        <converters:StringToVisibilityConverter x:Key="StringToVis"/>
+                        <converters:CategoryColorConverter x:Key="CategoryColorConverter"/>
+                        <converters:NullToVisibilityConverter x:Key="NullToVis"/>
+                        <converters:PercentageToWidthConverter x:Key="PctToWidth"/>
+                        <converters:NullToVisibilityInverseConverter x:Key="NullToVisInverse"/>
+                        <converters:SumQuantidadeConverter x:Key="SumQuantidadeConverter"/>
+                        <converters:HexToColorConverter x:Key="HexToColorConverter"/>
+                        <converters:FotoPathToImageConverter x:Key="FotoPathToImageConverter"/>
+
+                        <!-- ═══════════════════════════════════════════
+                 BOTÕES
+            ═══════════════════════════════════════════ -->
+                        <Style TargetType="Button"
+                               x:Key="PrimaryButton"
+                               BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                                <Setter Property="Background"
+                                        Value="{StaticResource BrushAcao}"/>
+                                <Setter Property="Foreground"
+                                        Value="White"/>
+                                <Setter Property="FontWeight"
+                                        Value="SemiBold"/>
+                                <Setter Property="Padding"
+                                        Value="16,8"/>
+                                <Setter Property="BorderThickness"
+                                        Value="0"/>
+                                <Style.Triggers>
+                                        <Trigger Property="IsMouseOver"
+                                                 Value="True">
+                                                <Setter Property="Background"
+                                                        Value="{StaticResource BrushAcaoHover}"/>
+                                        </Trigger>
+                                </Style.Triggers>
+                        </Style>
+
+                        <Style TargetType="Button"
+                               x:Key="SecondaryButton"
+                               BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                                <Setter Property="BorderBrush"
+                                        Value="{StaticResource BrushAcao}"/>
+                                <Setter Property="Foreground"
+                                        Value="{StaticResource BrushAcao}"/>
+                                <Setter Property="Padding"
+                                        Value="16,8"/>
+                        </Style>
+
+                        <!-- ÍCONES DE ACÇÃO (tabelas) -->
+                        <Style x:Key="IconActionButton"
+                               TargetType="Button">
+                                <Setter Property="Background"
+                                        Value="Transparent"/>
+                                <Setter Property="BorderThickness"
+                                        Value="0"/>
+                                <Setter Property="Width"
+                                        Value="32"/>
+                                <Setter Property="Height"
+                                        Value="32"/>
+                                <Setter Property="Cursor"
+                                        Value="Hand"/>
+                                <Setter Property="Template">
+                                        <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                        <Border x:Name="Bg"
+                                                                CornerRadius="16"
+                                                                Background="{TemplateBinding Background}">
+                                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                                  VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver"
+                                                                         Value="True">
+                                                                        <Setter TargetName="Bg"
+                                                                                Property="Background"
+                                                                                Value="{StaticResource BrushLinhaTabela}"/>
+                                                                </Trigger>
+                                                        </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                        </Setter.Value>
+                                </Setter>
+                        </Style>
+
+                        <!-- ═══════════════════════════════════════════
+                 CARD
+            ═══════════════════════════════════════════ -->
+                        <Style TargetType="materialDesign:Card"
+                               x:Key="ShadowCard">
+                                <Setter Property="Margin"
+                                        Value="4"/>
+                                <Setter Property="Background"
+                                        Value="{StaticResource BrushBranco}"/>
+                        </Style>
+
+                        <!-- ═══════════════════════════════════════════
+                 SCROLL
+            ═══════════════════════════════════════════ -->
+                        <Style TargetType="ScrollViewer">
+                                <Setter Property="VerticalScrollBarVisibility"
+                                        Value="Auto"/>
+                                <Setter Property="HorizontalScrollBarVisibility"
+                                        Value="Disabled"/>
+                                <Setter Property="Padding"
+                                        Value="4"/>
+                                <Setter Property="Background"
+                                        Value="Transparent"/>
+                        </Style>
+
+                        <!-- ═══════════════════════════════════════════
+                 DATAGRID
+            ═══════════════════════════════════════════ -->
+                        <Style TargetType="DataGrid">
+                                <Setter Property="GridLinesVisibility"
+                                        Value="None"/>
+                                <Setter Property="Background"
+                                        Value="Transparent"/>
+                                <Setter Property="RowHeight"
+                                        Value="48"/>
+                                <Setter Property="ColumnHeaderHeight"
+                                        Value="40"/>
+                                <Setter Property="CanUserAddRows"
+                                        Value="False"/>
+                                <Setter Property="CanUserReorderColumns"
+                                        Value="False"/>
+                                <Setter Property="BorderThickness"
+                                        Value="0"/>
+                                <Setter Property="AutoGenerateColumns"
+                                        Value="False"/>
+                        </Style>
+
+                        <Style TargetType="DataGridCell">
+                                <Setter Property="BorderThickness"
+                                        Value="0"/>
+                                <Setter Property="Padding"
+                                        Value="16,0"/>
+                                <Setter Property="Foreground"
+                                        Value="{StaticResource BrushTexto}"/>
+                                <Setter Property="VerticalContentAlignment"
+                                        Value="Center"/>
+                        </Style>
+
+                        <Style TargetType="DataGridRow">
+                                <Setter Property="Background"
+                                        Value="{StaticResource BrushBranco}"/>
+                                <Style.Triggers>
+                                        <Trigger Property="IsMouseOver"
+                                                 Value="True">
+                                                <Setter Property="Background"
+                                                        Value="{StaticResource BrushLinhaTabela}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected"
+                                                 Value="True">
+                                                <Setter Property="Background"
+                                                        Value="{StaticResource BrushSelecao}"/>
+                                        </Trigger>
+                                </Style.Triggers>
+                        </Style>
+
+                        <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background"
+                                        Value="{StaticResource BrushFundo}"/>
+                                <Setter Property="Foreground"
+                                        Value="{StaticResource BrushTextoSuave}"/>
+                                <Setter Property="FontWeight"
+                                        Value="SemiBold"/>
+                                <Setter Property="FontSize"
+                                        Value="12"/>
+                                <Setter Property="Padding"
+                                        Value="16,0"/>
+                                <Setter Property="HorizontalContentAlignment"
+                                        Value="Left"/>
+                                <Setter Property="BorderThickness"
+                                        Value="0,0,0,1"/>
+                                <Setter Property="BorderBrush"
+                                        Value="{StaticResource BrushBorda}"/>
+                        </Style>
+
+                        <!-- ═══════════════════════════════════════════
+                 TEXTBLOCKS
+            ═══════════════════════════════════════════ -->
+                        <Style TargetType="TextBlock"
+                               x:Key="TitleTextBlock">
+                                <Setter Property="FontSize"
+                                        Value="28"/>
+                                <Setter Property="FontWeight"
+                                        Value="Bold"/>
+                                <Setter Property="Foreground"
+                                        Value="{StaticResource BrushTexto}"/>
+                        </Style>
+
+                        <Style TargetType="TextBlock"
+                               x:Key="SubtitleTextBlock">
+                                <Setter Property="FontSize"
+                                        Value="14"/>
+                                <Setter Property="Foreground"
+                                        Value="{StaticResource BrushTextoSuave}"/>
+                                <Setter Property="Margin"
+                                        Value="0,4,0,0"/>
+                        </Style>
+
+                        <Style TargetType="TextBlock"
+                               x:Key="ErrorMessageTextBlock">
+                                <Setter Property="Foreground"
+                                        Value="{StaticResource BrushErro}"/>
+                                <Setter Property="FontSize"
+                                        Value="13"/>
+                                <Setter Property="Margin"
+                                        Value="0,8,0,0"/>
+                        </Style>
+
+                        <!-- ═══════════════════════════════════════════
+                 BADGE DE ESTADO
+            ═══════════════════════════════════════════ -->
+                        <Style TargetType="Border"
+                               x:Key="StatusBadge">
+                                <Setter Property="CornerRadius"
+                                        Value="4"/>
+                                <Setter Property="Padding"
+                                        Value="8,4"/>
+                                <Setter Property="Background"
+                                        Value="{StaticResource BrushSelecao}"/>
+                        </Style>
+
+                </ResourceDictionary>
+        </Application.Resources>
+</Application>
