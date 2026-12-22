@@ -118,17 +118,23 @@ namespace VestPro.WPF
                     var db = scope.ServiceProvider.GetRequiredService<VestProDbContext>();
                     db.Database.Migrate();
 
-                    // ============================================
-                    // 1. CRIAR ADMIN
-                    // ============================================
+                    // A primeira conta deve ser criada com uma palavra-passe definida
+                    // pelo operador, nunca com uma credencial pública predefinida.
                     if (!db.Usuarios.Any())
                     {
+                        var initialPassword = Environment.GetEnvironmentVariable("VESTPRO_INITIAL_ADMIN_PASSWORD");
+                        if (string.IsNullOrWhiteSpace(initialPassword) || initialPassword.Length < 12)
+                        {
+                            throw new InvalidOperationException(
+                                "Defina VESTPRO_INITIAL_ADMIN_PASSWORD com pelo menos 12 caracteres para criar a conta inicial de administrador.");
+                        }
+
                         var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher>();
                         db.Usuarios.Add(new Usuario
                         {
                             Nome = "Administrador",
                             Username = "admin",
-                            SenhaHash = hasher.Hash("admin123"),
+                            SenhaHash = hasher.Hash(initialPassword),
                             Perfil = Perfil.Gestor,
                             Ativo = true
                         });
